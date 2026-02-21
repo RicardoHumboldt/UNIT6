@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌲 Unit 6: In the Forest! 🌲</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2ECC71;--dg:#27AE60;--lg:#A9DFBF;--br:#8B5E3C;--y:#F1C40F;--or:#E67E22;--r:#E74C3C;--b:#3498DB;--pur:#9B59B6;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:#fff;color:#333;overflow-x:hidden;}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,#0d4f26 0%,#1a7a3a 40%,#2ECC71 100%);padding:50px 20px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero-trees{position:absolute;bottom:0;left:0;right:0;font-size:70px;line-height:.9;opacity:.25;letter-spacing:-8px;pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:70px;background:#fff;clip-path:ellipse(55% 100% at 50% 100%);}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(2.8rem,9vw,5.5rem);color:#fff;text-shadow:4px 4px 0 #0d4f26,0 0 40px rgba(255,255,255,.4);animation:bounceIn .9s ease;position:relative;z-index:1;}
+.hero p{color:#c8f7dc;font-size:1.3rem;font-weight:800;margin-top:12px;animation:fadeUp .9s .3s both;position:relative;z-index:1;}
+.floating-leaves{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;}
+.leaf{position:absolute;font-size:1.8rem;animation:leafFloat linear infinite;}
+@keyframes leafFloat{0%{transform:translateY(-50px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(540deg);opacity:0;}}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0;}60%{transform:scale(1.08);}100%{transform:scale(1);opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== NAV ===== */
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:18px 15px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1);position:sticky;top:0;z-index:200;}
+.nav a{text-decoration:none;background:#e8f8f0;color:#1a5c30;font-weight:800;font-size:.8rem;padding:7px 14px;border-radius:50px;transition:all .2s;border:2px solid transparent;}
+.nav a:hover{background:var(--g);color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(46,204,113,.4);}
+
+/* ===== SECTIONS ===== */
+.section{max-width:1150px;margin:0 auto;padding:55px 20px;}
+.section-title{font-family:'Fredoka One',cursive;font-size:2.3rem;text-align:center;margin-bottom:35px;color:#1a5c30;position:relative;}
+.section-title::after{content:'';display:block;width:80px;height:5px;background:var(--g);border-radius:10px;margin:10px auto 0;}
+.section-divider{text-align:center;padding:20px;font-size:2.2rem;letter-spacing:4px;opacity:.5;}
+
+/* ===== VOCAB ===== */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:20px;}
+.vocab-card{background:#fff;border-radius:22px;padding:28px 15px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:0 6px 25px rgba(0,0,0,.08);border:3px solid #e8f8f0;position:relative;overflow:hidden;}
+.vocab-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--g),var(--dg));}
+.vocab-card:hover{transform:translateY(-10px) rotate(1.5deg);box-shadow:0 18px 40px rgba(46,204,113,.25);border-color:var(--g);}
+.vocab-card .emo{font-size:4.2rem;display:block;animation:floatAnim 3s ease-in-out infinite;}
+.vocab-card:nth-child(2) .emo{animation-delay:.4s;} .vocab-card:nth-child(3) .emo{animation-delay:.8s;} .vocab-card:nth-child(4) .emo{animation-delay:1.2s;}
+.vocab-card:nth-child(5) .emo{animation-delay:1.6s;} .vocab-card:nth-child(6) .emo{animation-delay:2s;} .vocab-card:nth-child(7) .emo{animation-delay:2.4s;} .vocab-card:nth-child(8) .emo{animation-delay:2.8s;}
+@keyframes floatAnim{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.vocab-word{font-family:'Fredoka One',cursive;font-size:1.5rem;color:#1a5c30;display:block;margin-top:8px;}
+.vocab-phone{font-size:.8rem;color:#999;margin-top:3px;}
+.listen-btn{display:inline-block;margin-top:10px;background:var(--g);color:#fff;border:none;border-radius:50px;padding:6px 18px;font-size:.8rem;font-weight:800;cursor:pointer;transition:all .2s;}
+.listen-btn:hover{background:var(--dg);transform:scale(1.05);}
+
+/* ===== GRAMMAR ===== */
+.grammar-bg{background:linear-gradient(135deg,#f0faf5,#e4f7ed);border-radius:30px;padding:40px;margin:20px 0;}
+.rule-box{background:#fff;border-left:6px solid var(--g);border-radius:14px;padding:20px 25px;margin:15px 0;box-shadow:0 4px 15px rgba(0,0,0,.07);}
+.rule-box h4{color:#1a5c30;font-size:1.1rem;margin-bottom:8px;}
+.rule-ex{background:#f0faf5;border-radius:10px;padding:10px 16px;margin-top:10px;font-weight:800;color:var(--dg);}
+.comp-table{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:20px;}
+.comp-table th{background:var(--dg);color:#fff;padding:14px 18px;font-family:'Fredoka One',cursive;font-size:1.05rem;text-align:center;}
+.comp-table th:first-child{border-radius:12px 0 0 12px;} .comp-table th:last-child{border-radius:0 12px 12px 0;}
+.comp-table td{background:#fff;padding:13px 18px;text-align:center;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.06);}
+.comp-table tr:hover td{background:#f0faf5;}
+.comp-table td:first-child{border-radius:12px 0 0 12px;color:#e74c3c;font-size:1.1rem;}
+.comp-table td:nth-child(2){color:#e67e22;}
+.comp-table td:nth-child(3){color:#27ae60;font-size:1.2rem;}
+.comp-table td:last-child{border-radius:0 12px 12px 0;color:#3498db;font-style:italic;}
+
+/* ===== DID SECTION ===== */
+.did-box{background:linear-gradient(135deg,#4a1fa8,#7c3aed);border-radius:28px;padding:38px;color:#fff;margin:20px 0;}
+.struct-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;}
+.sp{padding:10px 18px;border-radius:12px;font-weight:800;font-size:1rem;}
+.sp-did{background:#FFD700;color:#333;} .sp-sub{background:#FF6B6B;color:#fff;} .sp-v{background:#4ECDC4;color:#fff;} .sp-o{background:#A8E6CF;color:#333;} .sp-q{background:#fff;color:#7c3aed;font-size:1.6rem;padding:6px 14px;}
+.ans-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px;}
+.ans-yes{background:rgba(46,204,113,.3);border-radius:14px;padding:18px;text-align:center;border:2px solid #2ecc71;}
+.ans-no{background:rgba(231,76,60,.3);border-radius:14px;padding:18px;text-align:center;border:2px solid #e74c3c;}
+
+/* ===== GAME CONTAINERS ===== */
+.game-section{background:#fff;border-radius:28px;padding:38px;margin:30px 0;box-shadow:0 10px 40px rgba(0,0,0,.1);border:3px solid #e8f8f0;position:relative;overflow:hidden;}
+.game-section::before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--g),var(--y),var(--or),var(--r));border-radius:28px 28px 0 0;}
+.game-title{font-family:'Fredoka One',cursive;font-size:2rem;color:#1a5c30;margin-bottom:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.badge{background:var(--y);color:#7d6608;font-size:.72rem;font-weight:800;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.badge-hard{background:#e74c3c;color:#fff;}
+.badge-new{background:#9b59b6;color:#fff;}
+.feedback{text-align:center;font-size:1.3rem;font-weight:800;padding:15px 20px;border-radius:14px;margin:14px 0;min-height:54px;}
+.feedback.ok{background:#d4efdf;color:#1a5c30;} .feedback.bad{background:#fadbd8;color:#922b21;}
+.btn{display:inline-block;padding:13px 28px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;border:none;cursor:pointer;transition:all .2s;text-decoration:none;}
+.btn-g{background:var(--g);color:#fff;} .btn-g:hover{background:var(--dg);transform:translateY(-3px);box-shadow:0 8px 20px rgba(46,204,113,.4);}
+.btn-o{background:var(--or);color:#fff;} .btn-o:hover{background:#d35400;transform:translateY(-3px);}
+.btn-r{background:var(--r);color:#fff;} .btn-r:hover{background:#c0392b;transform:translateY(-3px);}
+.btn-b{background:var(--b);color:#fff;} .btn-b:hover{background:#2980b9;transform:translateY(-3px);}
+.btn-p{background:var(--pur);color:#fff;} .btn-p:hover{background:#8e44ad;transform:translateY(-3px);}
+.btn-y{background:var(--y);color:#333;} .btn-y:hover{background:#d4ac0d;transform:translateY(-3px);}
+.timer-bar{width:100%;height:12px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0;}
+.timer-fill{height:100%;background:linear-gradient(90deg,#2ecc71,#f39c12,#e74c3c);width:100%;transition:width .1s linear;border-radius:10px;}
+.score-big{font-family:'Fredoka One',cursive;font-size:2.8rem;color:var(--g);}
+
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(35px);transition:all .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ===== MATCHING ===== */
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:600px){.match-grid{grid-template-columns:repeat(3,1fr);}}
+.mc{aspect-ratio:1;border-radius:16px;border:3px solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;font-weight:800;transition:all .2s;background:#fff;padding:6px;text-align:center;}
+.mc:hover{border-color:var(--g);transform:scale(1.06);}
+.mc.sel{border-color:var(--or);background:#fff3e0;transform:scale(1.06);}
+.mc.matched{border-color:var(--g);background:#d4efdf;animation:matchPop .4s ease;}
+.mc.wrong-fl{animation:wrongFlash .5s ease;}
+@keyframes matchPop{0%{transform:scale(1);}50%{transform:scale(1.25);}100%{transform:scale(1);}}
+@keyframes wrongFlash{0%,100%{background:#fff;}50%{background:#fadbd8;border-color:#e74c3c;}}
+
+/* ===== TUG OF WAR ===== */
+.tug-scene{position:relative;border-radius:22px;overflow:hidden;height:180px;margin:20px 0;}
+.tug-sky{position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(180deg,#87CEEB,#b0e0ff);}
+.tug-ground{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(180deg,#5a8a2a,#3d6b1a);}
+.tug-ground-top{position:absolute;bottom:45%;left:0;right:0;height:20px;background:#7ab840;border-radius:10px 10px 0 0;}
+.tug-rope{position:absolute;top:49%;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#8B4513 0,#D2691E 15px,#8B4513 30px);transform:translateY(-50%);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.3);}
+.tug-flag{position:absolute;top:38%;transition:left .35s cubic-bezier(.34,1.56,.64,1);}
+.tug-flag-pole{width:5px;height:38px;background:#666;border-radius:3px;position:relative;}
+.tug-flag-cloth{position:absolute;top:0;left:5px;width:26px;height:18px;border-radius:0 5px 5px 0;animation:flagWave 0.6s ease-in-out infinite alternate;}
+@keyframes flagWave{0%{transform:skewY(0deg);}100%{transform:skewY(6deg);}}
+.tug-player{position:absolute;top:28%;font-size:3.2rem;transition:right .35s ease;}
+.tug-bot{position:absolute;top:28%;left:8px;font-size:3.2rem;transition:left .35s ease;}
+.tug-bar-wrap{flex:1;height:22px;background:#eee;border-radius:11px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.15);}
+.tug-bar-fill{height:100%;width:50%;background:linear-gradient(90deg,#e74c3c 0%,#f39c12 40%,#2ecc71 100%);border-radius:11px;transition:width .4s ease;}
+.tug-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+@media(max-width:500px){.tug-opts{grid-template-columns:1fr;}}
+.tug-opt{padding:13px;border-radius:14px;border:2px solid #ddd;cursor:pointer;font-weight:800;font-size:1rem;transition:all .2s;background:#fff;}
+.tug-opt:hover{border-color:var(--g);background:#f0faf5;transform:scale(1.02);}
+.tug-opt.tug-correct{background:#d4efdf;border-color:var(--g);animation:correctPulse .4s ease;}
+.tug-opt.tug-wrong{background:#fadbd8;border-color:var(--r);}
+@keyframes correctPulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+.level-badge{display:inline-block;padding:5px 16px;border-radius:20px;font-family:'Fredoka One',cursive;font-size:1rem;margin-bottom:12px;}
+.lv1{background:#d4efdf;color:#1a5c30;} .lv2{background:#fdebd0;color:#784212;} .lv3{background:#fadbd8;color:#922b21;} .lv4{background:#e8daef;color:#6c3483;} .lv5{background:#1a1a2e;color:#FFD700;}
+
+/* ===== TEAM BATTLE (TEACHER CONTROLLED) ===== */
+.battle-arena{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);border-radius:24px;padding:30px;color:#fff;margin:20px 0;position:relative;overflow:hidden;}
+.battle-arena::before{content:'⭐';position:absolute;font-size:8rem;opacity:.04;top:-20px;right:-20px;}
+.battle-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:15px;align-items:center;margin-bottom:20px;}
+.team-card{border-radius:18px;padding:20px;text-align:center;}
+.team-a{background:linear-gradient(135deg,#11998e,#38ef7d);box-shadow:0 8px 25px rgba(56,239,125,.3);}
+.team-b{background:linear-gradient(135deg,#ee0979,#ff6a00);box-shadow:0 8px 25px rgba(238,9,121,.3);}
+.team-name-big{font-family:'Fredoka One',cursive;font-size:1.5rem;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.3);}
+.team-pts{font-family:'Fredoka One',cursive;font-size:4rem;color:#fff;line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,.2);}
+.team-streak{font-size:.85rem;opacity:.9;margin-top:4px;}
+.vs-zone{text-align:center;}
+.vs-txt{font-family:'Fredoka One',cursive;font-size:2.5rem;color:#FFD700;text-shadow:0 0 20px rgba(255,215,0,.5);animation:vsPulse 1.5s ease-in-out infinite;}
+@keyframes vsPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.battle-question-box{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:18px;padding:24px;text-align:center;border:1px solid rgba(255,255,255,.2);margin:15px 0;}
+.battle-q-text{font-size:1.35rem;font-weight:800;min-height:60px;display:flex;align-items:center;justify-content:center;}
+.battle-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;}
+.battle-opt{padding:15px;border-radius:14px;border:2px solid rgba(255,255,255,.25);cursor:pointer;font-weight:800;font-size:1rem;transition:all .2s;background:rgba(255,255,255,.1);color:#fff;position:relative;overflow:hidden;}
+.battle-opt:hover:not(:disabled){background:rgba(255,255,255,.25);border-color:#FFD700;transform:translateY(-2px);}
+.battle-opt.revealed-correct{background:rgba(46,204,113,.5);border-color:#2ecc71;animation:correctGlow .6s ease;}
+.battle-opt.revealed-wrong{background:rgba(231,76,60,.4);border-color:#e74c3c;}
+@keyframes correctGlow{0%{box-shadow:0 0 0 rgba(46,204,113,0);}50%{box-shadow:0 0 30px rgba(46,204,113,.6);}100%{box-shadow:0 0 0 rgba(46,204,113,0);}}
+.award-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;}
+.award-btn{padding:16px;border-radius:16px;border:none;cursor:pointer;font-family:'Fredoka One',cursive;font-size:1.15rem;transition:all .25s;position:relative;overflow:hidden;}
+.award-a{background:linear-gradient(135deg,#11998e,#38ef7d);color:#fff;box-shadow:0 5px 20px rgba(56,239,125,.4);}
+.award-b{background:linear-gradient(135deg,#ee0979,#ff6a00);color:#fff;box-shadow:0 5px 20px rgba(238,9,121,.4);}
+.award-btn:hover{transform:translateY(-3px) scale(1.02);}
+.award-btn:active{transform:scale(.97);}
+.award-btn::after{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.3);border-radius:50%;transform:translate(-50%,-50%);transition:width .4s,height .4s;}
+.award-btn:active::after{width:200px;height:200px;}
+.skip-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:10px 22px;border-radius:50px;cursor:pointer;font-weight:800;font-size:.9rem;margin-top:8px;transition:all .2s;}
+.skip-btn:hover{background:rgba(255,255,255,.25);}
+.battle-status{text-align:center;font-weight:800;font-size:1.1rem;min-height:36px;color:#FFD700;padding:8px;}
+.question-num{font-size:.9rem;opacity:.7;text-align:center;margin-bottom:8px;}
+.firework{position:absolute;pointer-events:none;font-size:2rem;animation:fireworkUp 1s ease forwards;}
+@keyframes fireworkUp{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-120px) scale(0);opacity:0;}}
+
+/* ===== BOMB GAME (TEAM HOT POTATO) ===== */
+.bomb-arena{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);border-radius:24px;padding:30px;color:#fff;margin:20px 0;position:relative;overflow:hidden;}
+.bomb-scoreboard{display:flex;gap:15px;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;}
+.bomb-team{flex:1;min-width:120px;border-radius:16px;padding:15px;text-align:center;font-weight:800;}
+.bomb-team-a{background:linear-gradient(135deg,#667eea,#764ba2);}
+.bomb-team-b{background:linear-gradient(135deg,#f093fb,#f5576c);}
+.bomb-score{font-family:'Fredoka One',cursive;font-size:3rem;line-height:1;color:#fff;}
+.bomb-display{display:flex;flex-direction:column;align-items:center;margin:20px 0;}
+.bomb-emoji{font-size:7rem;animation:bombShake 0.3s ease-in-out infinite;position:relative;}
+.bomb-emoji.danger{animation:bombShakeFast 0.1s ease-in-out infinite;}
+@keyframes bombShake{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+@keyframes bombShakeFast{0%,100%{transform:rotate(-6deg)scale(1.05);}50%{transform:rotate(6deg) scale(.95);}}
+.bomb-fuse{width:200px;height:18px;background:#eee;border-radius:9px;overflow:hidden;margin:12px 0;box-shadow:inset 0 2px 5px rgba(0,0,0,.2);}
+.bomb-fuse-fill{height:100%;background:linear-gradient(90deg,#2ecc71,#f39c12,#e74c3c);transition:width .1s linear;border-radius:9px;}
+.bomb-q{background:rgba(255,255,255,.12);border-radius:16px;padding:20px;text-align:center;font-size:1.25rem;font-weight:800;margin:15px 0;min-height:70px;display:flex;align-items:center;justify-content:center;}
+.bomb-input{width:100%;max-width:400px;padding:14px 20px;border-radius:50px;border:3px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;font-weight:800;text-align:center;font-family:'Nunito',sans-serif;outline:none;transition:border .2s;}
+.bomb-input::placeholder{color:rgba(255,255,255,.5);}
+.bomb-input:focus{border-color:#FFD700;}
+.bomb-turn-label{font-family:'Fredoka One',cursive;font-size:1.3rem;text-align:center;margin:10px 0;padding:8px 20px;border-radius:50px;display:inline-block;}
+.turn-a{background:linear-gradient(135deg,#667eea,#764ba2);}
+.turn-b{background:linear-gradient(135deg,#f093fb,#f5576c);}
+.explosion{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);z-index:9999;animation:explodeIn .3s ease;}
+.explosion-inner{text-align:center;animation:explodePop .5s ease;}
+.explosion-emoji{font-size:10rem;animation:spinBig 1s ease;}
+@keyframes explodeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes explodePop{0%{transform:scale(.5);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+@keyframes spinBig{from{transform:scale(0) rotate(0deg);}to{transform:scale(1) rotate(360deg);}}
+
+/* ===== WHEEL SPINNER GAME ===== */
+.wheel-arena{background:linear-gradient(135deg,#0d4f26,#1a7a3a,#2ECC71);border-radius:24px;padding:30px;color:#fff;margin:20px 0;}
+.wheel-scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px;}
+.ws-team{border-radius:16px;padding:15px;text-align:center;font-weight:800;}
+.ws-a{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);}
+.ws-b{background:rgba(0,0,0,.2);border:2px solid rgba(255,255,255,.3);}
+.ws-score{font-family:'Fredoka One',cursive;font-size:3.5rem;color:#fff;}
+.wheel-wrap{display:flex;justify-content:center;margin:20px 0;position:relative;}
+.spin-pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2rem;z-index:5;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));}
+canvas#wheelCanvas{border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.4);cursor:pointer;transition:transform .2s;}
+canvas#wheelCanvas:hover{transform:scale(1.02);}
+.wheel-q-box{background:rgba(255,255,255,.15);border-radius:18px;padding:22px;text-align:center;margin:15px 0;border:1px solid rgba(255,255,255,.3);}
+.wheel-q-text{font-size:1.3rem;font-weight:800;min-height:60px;display:flex;align-items:center;justify-content:center;}
+.wheel-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.wheel-opt{padding:13px;border-radius:13px;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-weight:800;font-size:.95rem;transition:all .2s;background:rgba(255,255,255,.1);color:#fff;}
+.wheel-opt:hover:not(:disabled){background:rgba(255,255,255,.3);transform:scale(1.03);}
+.wheel-opt.w-correct{background:rgba(46,204,113,.6);border-color:#2ecc71;}
+.wheel-opt.w-wrong{background:rgba(231,76,60,.5);border-color:#e74c3c;}
+.wheel-award{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;}
+.wa-btn{padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Fredoka One',cursive;font-size:1.1rem;transition:all .25s;color:#fff;}
+.wa-a{background:linear-gradient(135deg,#1a7a3a,#38ef7d);} .wa-b{background:linear-gradient(135deg,#c0392b,#ff6a00);}
+.wa-btn:hover{transform:translateY(-3px);} .wa-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ===== KNOCKOUT GAME ===== */
+.ko-arena{background:linear-gradient(135deg,#2c3e50,#34495e);border-radius:24px;padding:30px;color:#fff;margin:20px 0;}
+.ko-lives{display:flex;gap:5px;justify-content:center;margin:8px 0;flex-wrap:wrap;}
+.ko-life{font-size:1.5rem;transition:all .3s;}
+.ko-life.lost{opacity:.2;transform:scale(.8);}
+.ko-bracket{display:flex;flex-direction:column;gap:10px;margin:15px 0;}
+.ko-player-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:14px;padding:12px 18px;}
+.ko-player-avatar{font-size:2rem;}
+.ko-player-name{font-family:'Fredoka One',cursive;font-size:1.2rem;color:#fff;}
+.ko-player-status{margin-left:auto;font-size:.9rem;font-weight:800;}
+.ko-status-alive{color:#2ecc71;} .ko-status-out{color:#e74c3c;}
+.ko-q-box{background:rgba(255,255,255,.12);border-radius:16px;padding:22px;text-align:center;margin:15px 0;}
+.ko-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ko-opt{padding:13px;border-radius:13px;border:2px solid rgba(255,255,255,.3);cursor:pointer;font-weight:800;font-size:.95rem;transition:all .2s;background:rgba(255,255,255,.1);color:#fff;}
+.ko-opt:hover:not(:disabled){background:rgba(255,255,255,.25);transform:scale(1.03);}
+.ko-opt.k-correct{background:rgba(46,204,113,.6);border-color:#2ecc71;}
+.ko-opt.k-wrong{background:rgba(231,76,60,.5);border-color:#e74c3c;}
+.ko-crown{font-size:5rem;text-align:center;animation:crownSpin 1s ease;display:block;}
+@keyframes crownSpin{from{transform:scale(0) rotate(-180deg);} to{transform:scale(1) rotate(0deg);}}
+
+/* ===== FILL BLANKS ===== */
+.fill-item{background:#fff;border-radius:16px;padding:20px 24px;margin:12px 0;box-shadow:0 4px 15px rgba(0,0,0,.07);display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:1.1rem;font-weight:700;}
+.fill-blank{border:3px solid #ddd;border-radius:10px;padding:7px 14px;font-size:1rem;font-weight:800;width:130px;text-align:center;transition:border-color .2s;font-family:'Nunito',sans-serif;outline:none;}
+.fill-blank:focus{border-color:var(--g);}
+.fill-blank.fc{border-color:var(--g);background:#d4efdf;color:#1a5c30;}
+.fill-blank.fw{border-color:var(--r);background:#fadbd8;color:#922b21;}
+
+/* ===== YES/NO QUIZ ===== */
+.quiz-card{background:#fff;border-radius:22px;padding:32px;box-shadow:0 8px 30px rgba(0,0,0,.1);text-align:center;max-width:600px;margin:0 auto;}
+.quiz-scene{font-size:3.2rem;margin-bottom:14px;animation:scenePop .5s ease;}
+@keyframes scenePop{from{transform:scale(0);}to{transform:scale(1);}}
+.quiz-q{font-size:1.45rem;font-weight:800;color:#1a5c30;margin-bottom:20px;min-height:60px;display:flex;align-items:center;justify-content:center;}
+.quiz-dot{width:13px;height:13px;border-radius:50%;background:#ddd;transition:all .3s;}
+.quiz-dot.done{background:var(--g);} .quiz-dot.active{background:var(--or);transform:scale(1.4);}
+.qbtn-yes{background:var(--g);color:#fff;padding:16px 38px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;border:none;cursor:pointer;transition:all .2s;}
+.qbtn-no{background:var(--r);color:#fff;padding:16px 38px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;border:none;cursor:pointer;transition:all .2s;}
+.qbtn-yes:hover{transform:scale(1.07);box-shadow:0 8px 20px rgba(46,204,113,.4);}
+.qbtn-no:hover{transform:scale(1.07);box-shadow:0 8px 20px rgba(231,76,60,.4);}
+
+/* ===== MEMORY ===== */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px;margin:20px auto;}
+.mem-card{aspect-ratio:1;cursor:pointer;perspective:700px;}
+.mem-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s;}
+.mem-card.flipped .mem-inner,.mem-card.matched .mem-inner{transform:rotateY(180deg);}
+.mem-front,.mem-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;border:3px solid transparent;}
+.mem-front{background:linear-gradient(135deg,#2ECC71,#27AE60);color:#fff;font-size:2.2rem;}
+.mem-back{background:#fff;transform:rotateY(180deg);border-color:#ddd;flex-direction:column;gap:3px;font-size:.95rem;color:#333;}
+.mem-back .be{font-size:2.2rem;}
+.mem-card.matched .mem-back{background:#d4efdf;border-color:var(--g);}
+
+/* ===== GLOBAL POPUPS ===== */
+.pts-pop{position:fixed;font-family:'Fredoka One',cursive;font-size:2.2rem;pointer-events:none;animation:ptsFloat 1.5s ease forwards;z-index:9999;}
+@keyframes ptsFloat{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-90px) scale(1.6);}}
+.confetti-p{position:fixed;width:10px;height:10px;border-radius:3px;animation:cFall 3s ease forwards;z-index:9999;pointer-events:none;}
+@keyframes cFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+.overlay-win{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;animation:overlayIn .4s ease;}
+@keyframes overlayIn{from{opacity:0;}to{opacity:1;}}
+.overlay-trophy{font-size:9rem;animation:trophyBounce 1s ease;}
+@keyframes trophyBounce{0%{transform:scale(0);}60%{transform:scale(1.15);}100%{transform:scale(1);}}
+.overlay-msg{font-family:'Fredoka One',cursive;font-size:3rem;color:#FFD700;text-align:center;text-shadow:0 0 30px rgba(255,215,0,.6);}
+.overlay-sub{color:#fff;font-size:1.3rem;font-weight:700;text-align:center;}
+
+@media(max-width:600px){
+  .battle-scoreboard,.ans-grid,.award-btns,.bomb-scoreboard,.wheel-award,.wheel-opts,.battle-opts,.ko-opts{grid-template-columns:1fr;}
+  .vs-zone{display:none;}
+  .team-pts,.ws-score,.bomb-score{font-size:2.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="floating-leaves" id="leavesContainer"></div>
+  <div class="hero-trees">🌲🌳🌲🌳🌲🌳🌲🌳🌲🌳🌲🌳🌲🌳🌲🌳🌲🌳</div>
+  <h1>🌲 In the Forest! 🦊</h1>
+  <p>📚 Share It 4 · Unit 6 · Explore, Learn & Play! 🐺</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#vocab">🦉 Vocab</a>
+  <a href="#grammar">📏 Grammar</a>
+  <a href="#did">❓ Did...?</a>
+  <a href="#g-match">🃏 Match</a>
+  <a href="#g-tug">💪 Tug of War</a>
+  <a href="#g-battle">⚔️ Team Battle</a>
+  <a href="#g-bomb">💣 Hot Bomb</a>
+  <a href="#g-wheel">🎡 Spin Wheel</a>
+  <a href="#g-ko">👑 Knockout</a>
+  <a href="#g-fill">✏️ Fill Blanks</a>
+  <a href="#g-quiz">✅ Yes/No</a>
+  <a href="#g-mem">🧠 Memory</a>
+</nav>
+
+<!-- ===================== VOCABULARY ===================== -->
+<div class="section" id="vocab">
+  <div class="section-title reveal">🦉 Forest Animals 🐾</div>
+  <p style="text-align:center;color:#777;margin-bottom:25px;font-size:1.1rem;" class="reveal">Click any card to hear the word! 🔊</p>
+  <div class="vocab-grid reveal">
+    <div class="vocab-card" onclick="speak('owl')"><span class="emo">🦉</span><span class="vocab-word">Owl</span><span class="vocab-phone">/aʊl/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('wolf')"><span class="emo">🐺</span><span class="vocab-word">Wolf</span><span class="vocab-phone">/wʊlf/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('deer')"><span class="emo">🦌</span><span class="vocab-word">Deer</span><span class="vocab-phone">/dɪər/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('rabbit')"><span class="emo">🐰</span><span class="vocab-word">Rabbit</span><span class="vocab-phone">/ˈræbɪt/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('fox')"><span class="emo">🦊</span><span class="vocab-word">Fox</span><span class="vocab-phone">/fɒks/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('snail')"><span class="emo">🐌</span><span class="vocab-word">Snail</span><span class="vocab-phone">/sneɪl/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('beetle')"><span class="emo">🪲</span><span class="vocab-word">Beetle</span><span class="vocab-phone">/ˈbiːtl/</span><button class="listen-btn">🔊 Listen</button></div>
+    <div class="vocab-card" onclick="speak('raccoon')"><span class="emo">🦝</span><span class="vocab-word">Raccoon</span><span class="vocab-phone">/rəˈkuːn/</span><button class="listen-btn">🔊 Listen</button></div>
+  </div>
+</div>
+
+<div class="section-divider">🌿🍂🍃🌿🍂🍃🌿</div>
+
+<!-- ===================== GRAMMAR ===================== -->
+<div class="section" id="grammar">
+  <div class="section-title reveal">📏 Comparatives</div>
+  <div class="grammar-bg reveal">
+    <p style="text-align:center;font-size:1.2rem;font-weight:800;color:#1a5c30;margin-bottom:20px;">Compare two animals! 🐌 vs 🐰 → The rabbit is <span style="color:var(--g)">faster</span> than the snail!</p>
+    <div class="rule-box"><h4>📌 Rule 1 — Add <span style="color:var(--g)">-er</span></h4><p>Most short adjectives just add -er</p><div class="rule-ex">small → smaller &nbsp;|&nbsp; slow → slower &nbsp;|&nbsp; fast → faster</div></div>
+    <div class="rule-box"><h4>📌 Rule 2 — Ends in <span style="color:var(--or)">-e</span> → just add <span style="color:var(--g)">-r</span></h4><div class="rule-ex">cute → cuter</div></div>
+    <div class="rule-box"><h4>📌 Rule 3 — Short vowel + consonant → double + <span style="color:var(--g)">-er</span></h4><div class="rule-ex">big → big<strong>g</strong>er</div></div>
+    <div class="rule-box"><h4>📌 Rule 4 — Ends in <span style="color:var(--pur)">-y</span> → change y to <span style="color:var(--g)">-ier</span></h4><div class="rule-ex">ugly → uglier</div></div>
+    <table class="comp-table" style="margin-top:25px;">
+      <thead><tr><th>Adjective</th><th>Rule</th><th>Comparative</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>small</td><td>+ er</td><td>smaller</td><td>The rabbit is smaller than the wolf. 🐰🐺</td></tr>
+        <tr><td>fast</td><td>+ er</td><td>faster</td><td>The fox is faster than the snail. 🦊🐌</td></tr>
+        <tr><td>cute</td><td>+ r</td><td>cuter</td><td>The rabbit is cuter than the beetle. 🐰🪲</td></tr>
+        <tr><td>big</td><td>gg + er</td><td>bigger</td><td>The wolf is bigger than the rabbit. 🐺🐰</td></tr>
+        <tr><td>slow</td><td>+ er</td><td>slower</td><td>The snail is slower than the deer. 🐌🦌</td></tr>
+        <tr><td>ugly</td><td>y → ier</td><td>uglier</td><td>The beetle is uglier than the owl. 🪲🦉</td></tr>
+      </tbody>
+    </table>
+    <div style="background:#fff;border-radius:16px;padding:20px;margin-top:25px;text-align:center;">
+      <p style="font-weight:800;color:#1a5c30;font-size:1.1rem;margin-bottom:12px;">🎯 Structure:</p>
+      <div style="font-size:1.3rem;background:#f0faf5;padding:18px;border-radius:12px;font-weight:800;">
+        <span style="color:#e74c3c">Animal A</span> is <span style="color:#27ae60">[comparative]</span> than <span style="color:#e74c3c">Animal B</span>.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider">🌿🍂🍃🌿🍂🍃🌿</div>
+
+<!-- ===================== DID ===================== -->
+<div class="section" id="did">
+  <div class="section-title reveal">❓ Did...? Questions</div>
+  <div class="did-box reveal">
+    <h3 style="font-family:'Fredoka One',cursive;font-size:1.9rem;margin-bottom:20px;">🗣️ Question Structure:</h3>
+    <div class="struct-row">
+      <div class="sp sp-did">Did</div><div style="font-size:1.4rem;color:#fff">+</div>
+      <div class="sp sp-sub">they / he / she / you</div><div style="font-size:1.4rem;color:#fff">+</div>
+      <div class="sp sp-v">verb (base form)</div><div style="font-size:1.4rem;color:#fff">+</div>
+      <div class="sp sp-o">object</div><div class="sp sp-q">?</div>
+    </div>
+    <div style="background:rgba(255,255,255,.15);border-radius:14px;padding:20px;margin:15px 0;">
+      <p style="font-size:1.2rem;margin:8px 0;">👀 Did <strong>they</strong> see a wolf? 🐺</p>
+      <p style="font-size:1.2rem;margin:8px 0;">🏃 Did <strong>she</strong> run fast?</p>
+      <p style="font-size:1.2rem;margin:8px 0;">🌲 Did <strong>he</strong> find a rabbit? 🐰</p>
+    </div>
+    <div class="ans-grid">
+      <div class="ans-yes"><div style="font-size:2.5rem">✅</div><div style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin:6px 0">YES!</div><div style="font-size:1.1rem;font-weight:800">Yes, they <strong>did</strong>.</div></div>
+      <div class="ans-no"><div style="font-size:2.5rem">❌</div><div style="font-family:'Fredoka One',cursive;font-size:1.5rem;margin:6px 0">NO!</div><div style="font-size:1.1rem;font-weight:800">No, they <strong>didn't</strong>.</div></div>
+    </div>
+    <div style="background:rgba(255,215,0,.2);border-radius:14px;padding:18px;margin-top:18px;border:2px solid #FFD700;">
+      <p style="font-weight:800">⚠️ Always use BASE form after DID!</p>
+      <p style="margin-top:8px">❌ Did they <s>saw</s>? &nbsp;&nbsp; ✅ Did they <strong>see</strong>?</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider">🎮 GAMES TIME! 🎮</div>
+
+<!-- ===================== GAME 1: MATCHING ===================== -->
+<div class="section" id="g-match">
+  <div class="game-section reveal">
+    <div class="game-title">🃏 Animal Match! <span class="badge">Find the pairs!</span></div>
+    <p style="color:#777;margin-bottom:20px">Match each animal emoji with its name! 🎯</p>
+    <div style="text-align:center;margin-bottom:12px">Score: <span id="mScore" class="score-big">0</span>/8 &nbsp;<span id="mMsg" style="font-weight:800;color:var(--or)"></span></div>
+    <div class="match-grid" id="matchGrid"></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn btn-g" onclick="initMatch()">🔄 New Game</button></div>
+  </div>
+</div>
+
+<!-- ===================== GAME 2: TUG OF WAR (LEVELED) ===================== -->
+<div class="section" id="g-tug">
+  <div class="game-section reveal">
+    <div class="game-title">💪 Tug of War! <span class="badge">5 LEVELS!</span></div>
+    <p style="color:#777;margin-bottom:12px">Answer correctly to pull the rope! 5 increasingly harder levels! 🏆</p>
+
+    <div id="tugLevelDisplay" style="margin-bottom:10px;">
+      <span class="level-badge lv1" id="lvBadge">⭐ Level 1 — Forest Cub</span>
+      <span style="margin-left:12px;font-weight:800;color:#666">Round <span id="tugRound">1</span>/5</span>
+    </div>
+
+    <div class="tug-scene" id="tugScene">
+      <div class="tug-sky"></div>
+      <div class="tug-ground"></div>
+      <div class="tug-ground-top"></div>
+      <div class="tug-rope"></div>
+      <div class="tug-flag" id="tugFlag" style="left:calc(50% - 12px)">
+        <div class="tug-flag-pole"></div>
+        <div class="tug-flag-cloth" id="tugFlagCloth" style="background:#FFD700"></div>
+      </div>
+      <div class="tug-player" id="tugPlayer" style="right:12px">🧒</div>
+      <div class="tug-bot" id="tugBot">🤖</div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;margin:10px 0">
+      <span style="font-size:1.5rem">🤖</span>
+      <div class="tug-bar-wrap"><div class="tug-bar-fill" id="tugBar" style="width:50%"></div></div>
+      <span style="font-size:1.5rem">🧒</span>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="tugTimerFill"></div></div>
+    <div id="tugQ" style="background:#f0faf5;border-radius:16px;padding:20px;text-align:center;font-size:1.2rem;font-weight:800;margin:15px 0;min-height:80px;display:flex;align-items:center;justify-content:center;">Press ▶️ Start to begin!</div>
+    <div class="tug-opts" id="tugOpts"></div>
+    <div id="tugFb" class="feedback" style="display:none"></div>
+    <div style="text-align:center;margin-top:15px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-g" onclick="startTug()" id="tugStartBtn">▶️ Start Level 1!</button>
+      <div style="display:flex;gap:20px;align-items:center;font-weight:800">
+        <span>🏆 Wins: <span id="tugWins" style="color:var(--g)">0</span></span>
+        <span>💀 Losses: <span id="tugLoss" style="color:var(--r)">0</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME 3: TEAM BATTLE (TEACHER CONTROLLED) ===================== -->
+<div class="section" id="g-battle">
+  <div class="game-section reveal">
+    <div class="game-title">⚔️ Forest Battle! <span class="badge badge-hard">TEACHER MODE</span></div>
+    <p style="color:#777;margin-bottom:15px">Read the question aloud → students answer → <strong>you decide</strong> who gets the point! 🎓</p>
+    <div class="battle-arena">
+      <div class="battle-scoreboard">
+        <div class="team-card team-a">
+          <div class="team-name-big">🦊 Team Fox</div>
+          <div class="team-pts" id="bScoreA">0</div>
+          <div class="team-streak" id="bStreakA">🔥 Streak: 0</div>
+        </div>
+        <div class="vs-zone"><div class="vs-txt">⚡VS⚡</div></div>
+        <div class="team-card team-b">
+          <div class="team-name-big">🐺 Team Wolf</div>
+          <div class="team-pts" id="bScoreB">0</div>
+          <div class="team-streak" id="bStreakB">🔥 Streak: 0</div>
+        </div>
+      </div>
+
+      <div class="question-num" id="bQNum">Question 0 / 20</div>
+      <div class="timer-bar"><div class="timer-fill" id="bTimerFill"></div></div>
+
+      <div class="battle-question-box">
+        <div class="battle-q-text" id="bQText">Press ⚔️ Start Battle to begin!</div>
+      </div>
+
+      <div class="battle-opts" id="bOpts"></div>
+
+      <div style="text-align:center;margin:12px 0">
+        <button class="skip-btn" onclick="showBattleAnswer()" id="bRevealBtn" style="display:none">👁️ Show Answer</button>
+      </div>
+
+      <div class="battle-status" id="bStatus"></div>
+
+      <div class="award-btns" id="bAwardBtns" style="display:none">
+        <button class="award-btn award-a" onclick="awardTeam('A')">✅ +10 to 🦊 Team Fox</button>
+        <button class="award-btn award-b" onclick="awardTeam('B')">✅ +10 to 🐺 Team Wolf</button>
+      </div>
+      <div style="text-align:center;margin-top:10px">
+        <button class="skip-btn" onclick="skipBattle()" id="bSkipBtn" style="display:none">⏭️ Skip Question</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:15px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-o" onclick="startBattle()" id="bStartBtn">⚔️ Start Battle!</button>
+      <button class="btn btn-r" onclick="resetBattle()">🔄 Reset</button>
+    </div>
+    <p style="text-align:center;margin-top:12px;color:#888;font-size:.9rem">💡 <strong>Teacher tip:</strong> After revealing the answer, award points to the team whose student answered correctly first!</p>
+  </div>
+</div>
+
+<!-- ===================== GAME 4: HOT BOMB (TEAM) ===================== -->
+<div class="section" id="g-bomb">
+  <div class="game-section reveal">
+    <div class="game-title">💣 Hot Bomb! <span class="badge badge-new">TEAM GAME</span></div>
+    <p style="color:#777;margin-bottom:15px">One team holds the bomb 💣 and must answer before it explodes! Wrong = BOOM! 💥</p>
+    <div class="bomb-arena">
+      <div class="bomb-scoreboard">
+        <div class="bomb-team bomb-team-a">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.3rem">⚡ Team A</div>
+          <div class="bomb-score" id="bombScoreA">0</div>
+          <div style="font-size:.8rem;opacity:.9">points</div>
+        </div>
+        <div style="flex:2;display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div class="bomb-turn-label turn-a" id="bombTurnLabel" style="color:#fff">Press Start!</div>
+          <div class="bomb-fuse" style="margin-top:10px"><div class="bomb-fuse-fill" id="bombFuse" style="width:100%"></div></div>
+        </div>
+        <div class="bomb-team bomb-team-b">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.3rem">🌟 Team B</div>
+          <div class="bomb-score" id="bombScoreB">0</div>
+          <div style="font-size:.8rem;opacity:.9">points</div>
+        </div>
+      </div>
+      <div class="bomb-display">
+        <div class="bomb-emoji" id="bombEmoji">💣</div>
+      </div>
+      <div class="bomb-q" id="bombQ">Answer the question before the bomb explodes! 💥</div>
+      <div style="text-align:center">
+        <input class="bomb-input" id="bombInput" placeholder="Type your answer here..." autocomplete="off" onkeydown="if(event.key==='Enter')checkBomb()">
+      </div>
+      <div style="text-align:center;margin-top:12px">
+        <button class="btn btn-y" onclick="checkBomb()" id="bombCheckBtn" style="display:none">💥 Submit Answer!</button>
+      </div>
+      <div id="bombFeedback" style="text-align:center;font-weight:800;font-size:1.2rem;padding:10px;min-height:40px;color:#FFD700;margin-top:8px"></div>
+    </div>
+    <div style="text-align:center;margin-top:15px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-g" onclick="startBomb()" id="bombStartBtn">💣 Light the Fuse!</button>
+      <button class="btn btn-r" onclick="resetBomb()">🔄 Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME 5: SPIN WHEEL ===================== -->
+<div class="section" id="g-wheel">
+  <div class="game-section reveal">
+    <div class="game-title">🎡 Spin Wheel! <span class="badge badge-new">TEAM GAME</span></div>
+    <p style="color:#777;margin-bottom:15px">Spin the wheel to pick a category! The teacher picks which team answers! 🎯</p>
+    <div class="wheel-arena">
+      <div class="wheel-scoreboard">
+        <div class="ws-team ws-a">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#fff">🌿 Team Green</div>
+          <div class="ws-score" id="wheelScoreA">0</div>
+        </div>
+        <div class="ws-team ws-b">
+          <div style="font-family:'Fredoka One',cursive;font-size:1.3rem;color:#fff">🔥 Team Red</div>
+          <div class="ws-score" id="wheelScoreB">0</div>
+        </div>
+      </div>
+      <div class="wheel-wrap">
+        <div class="spin-pointer">▼</div>
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+      <div style="text-align:center;margin:8px 0">
+        <button class="btn btn-y" onclick="spinWheel()" id="spinBtn" style="font-size:1.2rem;padding:14px 40px">🎡 SPIN!</button>
+      </div>
+      <div id="wheelResult" style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.6rem;color:#FFD700;min-height:36px;margin:8px 0"></div>
+      <div class="wheel-q-box" id="wheelQBox" style="display:none">
+        <div class="wheel-q-text" id="wheelQText"></div>
+        <div class="wheel-opts" id="wheelOpts"></div>
+        <div id="wheelFb" style="text-align:center;font-weight:800;font-size:1.1rem;color:#FFD700;padding:8px;min-height:36px"></div>
+        <div class="wheel-award" id="wheelAwardDiv" style="display:none">
+          <button class="wa-btn wa-a" onclick="wheelAward('A')">✅ +15 to 🌿 Team Green</button>
+          <button class="wa-btn wa-b" onclick="wheelAward('B')">✅ +15 to 🔥 Team Red</button>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:12px;color:#888;font-size:.9rem">💡 Spin to reveal the question category, then choose a student to answer! Award points yourself.</p>
+  </div>
+</div>
+
+<!-- ===================== GAME 6: KNOCKOUT ===================== -->
+<div class="section" id="g-ko">
+  <div class="game-section reveal">
+    <div class="game-title">👑 Knockout! <span class="badge badge-hard">ELIMINATION</span></div>
+    <p style="color:#777;margin-bottom:15px">Every player has 3 lives ❤️❤️❤️. Wrong answer = lose a life. Last one standing wins! 👑</p>
+    <div class="ko-arena">
+      <div style="margin-bottom:15px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <span style="font-weight:800;color:#fff">Players (click to add):</span>
+          <input id="koNameInput" placeholder="Player name..." style="padding:8px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:'Nunito',sans-serif;font-size:.95rem;width:150px;outline:none;" onkeydown="if(event.key==='Enter')addKoPlayer()">
+          <button class="btn btn-g" onclick="addKoPlayer()" style="padding:9px 18px;font-size:.9rem">➕ Add</button>
+          <button class="btn btn-r" onclick="resetKO()" style="padding:9px 18px;font-size:.9rem">🔄 Reset</button>
+        </div>
+        <div class="ko-bracket" id="koBracket"></div>
+      </div>
+      <div id="koCurrentTurn" style="text-align:center;font-family:'Fredoka One',cursive;font-size:1.4rem;color:#FFD700;margin:10px 0;min-height:36px"></div>
+      <div class="timer-bar"><div class="timer-fill" id="koTimerFill"></div></div>
+      <div class="ko-q-box" id="koQBox" style="display:none">
+        <div style="font-size:1.2rem;font-weight:800;min-height:60px;display:flex;align-items:center;justify-content:center" id="koQText"></div>
+        <div class="ko-opts" id="koOpts" style="margin-top:15px"></div>
+        <div id="koFb" style="text-align:center;font-weight:800;font-size:1.1rem;padding:10px;min-height:36px;color:#FFD700"></div>
+      </div>
+      <div id="koWinner" style="display:none;text-align:center;padding:20px"></div>
+      <div style="text-align:center;margin-top:15px">
+        <button class="btn btn-o" onclick="startKO()" id="koStartBtn" disabled>▶️ Start Game!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME 7: FILL BLANKS ===================== -->
+<div class="section" id="g-fill">
+  <div class="game-section reveal">
+    <div class="game-title">✏️ Fill the Blanks! <span class="badge">Write it!</span></div>
+    <p style="color:#777;margin-bottom:20px">Complete with the comparative form! 🖊️</p>
+    <div id="fillContainer"></div>
+    <div id="fillFb" class="feedback" style="display:none"></div>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-g" onclick="checkFill()">✅ Check!</button>
+      <button class="btn btn-b" onclick="initFill()">🔄 New</button>
+    </div>
+    <div style="text-align:center;margin-top:12px;font-size:1.3rem;font-weight:800">Score: <span id="fillScore" style="color:var(--g);font-family:'Fredoka One',cursive;font-size:1.8rem">0</span></div>
+  </div>
+</div>
+
+<!-- ===================== GAME 8: YES/NO ===================== -->
+<div class="section" id="g-quiz">
+  <div class="game-section reveal">
+    <div class="game-title">✅ Did They? Yes or No! <span class="badge">Quick Quiz!</span></div>
+    <p style="color:#777;margin-bottom:20px">Read the scene and answer! 🎭</p>
+    <div class="quiz-card">
+      <div style="display:flex;gap:6px;justify-content:center;margin-bottom:15px" id="qDots"></div>
+      <div class="quiz-scene" id="qScene">🌲</div>
+      <div class="quiz-q" id="qText">Press Start!</div>
+      <div id="qCtx" style="color:#999;font-size:.95rem;margin-bottom:15px;font-style:italic"></div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="qbtn-yes" onclick="ansQ(true)">✅ Yes, they did!</button>
+        <button class="qbtn-no" onclick="ansQ(false)">❌ No, they didn't!</button>
+      </div>
+      <div id="qFb" class="feedback" style="display:none;margin-top:15px"></div>
+    </div>
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn btn-p" onclick="startQuiz()">🎯 Start Quiz!</button>
+      <div style="margin-top:12px;font-family:'Fredoka One',cursive;font-size:1.5rem"><span id="qScore" style="color:var(--g)">0</span> / <span id="qTotal">10</span> ⭐</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GAME 9: MEMORY ===================== -->
+<div class="section" id="g-mem">
+  <div class="game-section reveal">
+    <div class="game-title">🧠 Memory Game! <span class="badge">Find pairs!</span></div>
+    <p style="color:#777;margin-bottom:15px">Match emoji with word! 🔄</p>
+    <div style="text-align:center;margin-bottom:12px">Pairs: <span id="memPairs" class="score-big">0</span>/8 &nbsp;|&nbsp; Tries: <span id="memTries" style="font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--or)">0</span></div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div id="memFb" style="text-align:center;font-size:1.5rem;font-weight:800;color:var(--g);min-height:40px;margin:10px 0"></div>
+    <div style="text-align:center"><button class="btn btn-g" onclick="initMemory()">🔄 New Game</button></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="background:linear-gradient(135deg,#0d4f26,#2ECC71);padding:50px 20px;text-align:center;margin-top:40px;">
+  <div style="font-family:'Fredoka One',cursive;font-size:2.5rem;color:#fff">🌲 Forest Explorer Champion! 🌲</div>
+  <p style="color:#c8f7dc;font-size:1.2rem;margin-top:14px;font-weight:700">You know all the forest animals and comparatives! 🐺🦌🦊🐰🦉🐌🪲🦝</p>
+  <div style="font-size:3rem;margin-top:18px">⭐🏆⭐</div>
+</div>
+
+<script>
+// ===================== UTILITIES =====================
+function speak(w){const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=0.8;speechSynthesis.speak(u);}
+
+function ptsPopup(txt,x,y,col='#2ecc71'){
+  const p=document.createElement('div');
+  p.className='pts-pop';p.textContent=txt;
+  p.style.cssText=`left:${x}px;top:${y}px;color:${col};`;
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),1500);
+}
+
+function confetti(n=30){
+  const cols=['#2ecc71','#f1c40f','#e74c3c','#3498db','#9b59b6','#e67e22','#1abc9c'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='confetti-p';
+    c.style.cssText=`left:${Math.random()*100}vw;top:0;background:${cols[~~(Math.random()*cols.length)]};animation-delay:${Math.random()*.8}s;transform:rotate(${Math.random()*360}deg);`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+function showWinOverlay(msg,sub){
+  const o=document.createElement('div');
+  o.className='overlay-win';
+  o.innerHTML=`<div class="overlay-trophy">🏆</div><div class="overlay-msg">${msg}</div><div class="overlay-sub">${sub}</div><button class="btn btn-g" style="margin-top:20px;font-size:1.2rem" onclick="this.parentElement.remove()">▶️ Continue!</button>`;
+  document.body.appendChild(o);
+  confetti(60);
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Floating leaves
+const lc=document.getElementById('leavesContainer');
+['🍃','🍂','🌿','🍀','🍁'].forEach((l,i)=>{
+  for(let j=0;j<3;j++){
+    const d=document.createElement('div');d.className='leaf';d.textContent=l;
+    d.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*6}s;`;
+    lc.appendChild(d);
+  }
+});
+
+// ===================== ALL QUESTIONS BANK =====================
+const ANIMALS=[
+  {emoji:'🦉',word:'Owl'},{emoji:'🐺',word:'Wolf'},{emoji:'🦌',word:'Deer'},{emoji:'🐰',word:'Rabbit'},
+  {emoji:'🦊',word:'Fox'},{emoji:'🐌',word:'Snail'},{emoji:'🪲',word:'Beetle'},{emoji:'🦝',word:'Raccoon'}
+];
+
+const QB = {
+  easy:[
+    {q:'The rabbit 🐰 is ___ than the wolf. 🐺 (small)',opts:['smaller','small','smallest','more small'],ans:0},
+    {q:'The wolf 🐺 is ___ than the rabbit. 🐰 (big)',opts:['biger','bigger','most big','biggest'],ans:1},
+    {q:'The snail 🐌 is ___ than the fox. 🦊 (slow)',opts:['slower','more slow','slowest','slow'],ans:0},
+    {q:'The fox 🦊 is ___ than the snail. 🐌 (fast)',opts:['fastest','fast','faster','fastter'],ans:2},
+    {q:'"Cute" comparative is:',opts:['cutest','cuteer','more cute','cuter'],ans:3},
+    {q:'"Ugly" comparative is:',opts:['uglyier','uglier','more ugly','most ugly'],ans:1},
+    {q:'Did they see a wolf? ✅ (YES!)',opts:['Yes, they do.','Yes, they did.','No, they did.','Yes, they does.'],ans:1},
+    {q:'Did she find a rabbit? ❌ (NO!)',opts:["No, she didn't.",'Yes, she did.',"No, she doesn't.",'She not find.'],ans:0},
+  ],
+  medium:[
+    {q:'The owl 🦉 is ___ than the snail. 🐌 (fast)',opts:['fastest','fastter','more fast','faster'],ans:3},
+    {q:'The beetle 🪲 is ___ than the raccoon. 🦝 (ugly)',opts:['uglyier','uglier','more ugly','uglierer'],ans:1},
+    {q:'The deer 🦌 is ___ than the rabbit. 🐰 (big)',opts:['biger','more big','bigger','bigest'],ans:2},
+    {q:'The raccoon 🦝 is ___ than the beetle. 🪲 (cute)',opts:['cuter','cuteer','cute','cutest'],ans:0},
+    {q:'Did he RUN fast? ✅ (YES!)',opts:["No, he didn't.",'Yes, he do.','Yes, he did.','Yes, he does.'],ans:2},
+    {q:'Did they FIND a raccoon? 🦝 ❌ (NO!)',opts:["No, they didn't.",'Yes, they did.',"No, they doesn't.",'They not found.'],ans:0},
+    {q:'The snail 🐌 is ___ than the deer. 🦌 (slow)',opts:['slower','more slow','slowest','slowing'],ans:0},
+    {q:'Did she SEE a wolf? 🐺 ✅ (YES!)',opts:['She sees.','Yes, she does.','Yes, she did.',"No, she didn't."],ans:2},
+  ],
+  hard:[
+    {q:'🐺 is bigger. 🐰 is smaller. So: The rabbit is ___ the wolf.',opts:['bigger than','smaller than','more small','less big'],ans:1},
+    {q:'What is WRONG? 🐌',opts:['The snail is slower than the fox.','The snail is more slow than the fox.','The fox is faster than the snail.','The deer is bigger than the rabbit.'],ans:1},
+    {q:'Did they see a fox? 🦊 (NO!) → Correct full answer:',opts:["No they don't.","No, they didn't.","They didn't saw.","No, they didn't saw."],ans:1},
+    {q:'🐰 Rabbit: cute. 🐺 Wolf: ??? → The wolf is ___ the rabbit.',opts:['cuter than','uglier than','smaller than','less cute than'],ans:1},
+    {q:'Choose the CORRECT sentence:',opts:['The fox is more fast than the snail.','The fox is faster than the snail.','The fox is fastest than the snail.','The fox is fastter than the snail.'],ans:1},
+    {q:'Did she find a snail? (Yes) → Full answer:',opts:["Yes, she finded.","Yes, she did.","Yes, she does.","Yes, she founded."],ans:1},
+    {q:'Big → comparative rule:',opts:['Add -er → biger','Double g + er → bigger','Add -r → bigr','Change to -ier → bigier'],ans:1},
+    {q:'Which animal is SLOWER? 🐌 or 🦊',opts:['Fox 🦊','Snail 🐌','Same speed','Both fast'],ans:1},
+  ],
+  expert:[
+    {q:'Translate: "El zorro es más rápido que el caracol."',opts:['The fox is fastest the snail.','The fox is faster than the snail.','The fox is more fast than snail.','Fox faster than snail.'],ans:1},
+    {q:'Make comparative: ugly',opts:['uglyer','more ugly','uglier','uglyest'],ans:2},
+    {q:'WRONG sentence?',opts:["No, they didn't.","Yes, they did.",'Did they see a wolf?','Did they saw a wolf?'],ans:3},
+    {q:'The beetle 🪲 → uglier. What base adjective?',opts:['ugliest','ugly','uglyest','more ugly'],ans:1},
+    {q:'Complete: "Did he ___ a rabbit?" → Base form',opts:['saw','seen','see','sees'],ans:2},
+    {q:'Which is NOT a forest animal from the lesson?',opts:['Raccoon 🦝','Owl 🦉','Cat 🐱','Fox 🦊'],ans:2},
+    {q:'Smallest animal in lesson:',opts:['Beetle 🪲','Snail 🐌','Rabbit 🐰','Raccoon 🦝'],ans:0},
+    {q:'big → bigger. Same pattern as:',opts:['cute → cuter','slow → slower','fast → faster','hot → hotter'],ans:3},
+  ],
+  legend:[
+    {q:'"The raccoon is ___ than the snail AND ___ than the beetle." Fill BOTH:',opts:['faster / cuter','slower / uglier','bigger / smaller','cuter / uglier'],ans:0},
+    {q:'Teacher says: Did YOU see a wolf? Student should answer:',opts:["Yes, they did.","Yes, I did.","Yes, you did.","No, he didn't."],ans:1},
+    {q:'Create a comparative sentence: wolf + big + rabbit →',opts:['Wolf is more big than rabbit.','The wolf is bigger than the rabbit.','Wolf bigger rabbit.','The wolf is biggest the rabbit.'],ans:1},
+    {q:'Which THREE are correct comparatives?',opts:['smaller / faster / cuter','smaller / more slow / cuter','biggerr / faster / cuter','smaller / faster / uglyier'],ans:0},
+    {q:'BONUS: "The owl is ___ than the snail but ___ than the wolf." (fast / small)',opts:['faster / smaller','fastest / smallest','more fast / more small','fastter / smaler'],ans:0},
+    {q:'Complete BOTH: Did they SEE? Yes → "___" | Did she FIND? No → "___"',opts:["Yes, they did. / No, she didn't.","Yes, they do. / No, she didn't.","Yes, they did. / No, she doesn't.","Yes they did / No she didn't"],ans:0},
+    {q:'Bonus question — which is UGLIER: beetle or snail?',opts:['The beetle is uglier.','The snail is uglier.','Both are ugly.','Both are cute.'],ans:0},
+    {q:'LEGEND: Build full sentence → raccoon / cute / fox',opts:['The raccoon is cuter than the fox.','Raccoon more cute fox.','The raccoon is cutest fox.','Raccoon is cute than fox.'],ans:0},
+  ]
+};
+
+const allQ=[...QB.easy,...QB.medium,...QB.hard,...QB.expert,...QB.legend];
+
+// ===================== GAME 1: MATCHING =====================
+let mSel=null,mScoreVal=0;
+function initMatch(){
+  mSel=null;mScoreVal=0;
+  document.getElementById('mScore').textContent='0';
+  document.getElementById('mMsg').textContent='';
+  const g=document.getElementById('matchGrid');g.innerHTML='';
+  const emojis=ANIMALS.map(a=>({type:'emoji',id:a.word,display:a.emoji}));
+  const words=ANIMALS.map(a=>({type:'word',id:a.word,display:a.word}));
+  [...emojis,...words].sort(()=>Math.random()-.5).forEach(item=>{
+    const c=document.createElement('div');c.className='mc';c.dataset.id=item.id;c.dataset.type=item.type;
+    c.innerHTML=item.type==='emoji'?`<span style="font-size:2.8rem">${item.display}</span>`:`<span style="font-family:'Fredoka One',cursive;font-size:1.2rem;color:#1a5c30">${item.display}</span>`;
+    c.addEventListener('click',matchClick);g.appendChild(c);
+  });
+}
+function matchClick(e){
+  const c=e.currentTarget;
+  if(c.classList.contains('matched')||c.classList.contains('sel'))return;
+  if(!mSel){c.classList.add('sel');mSel=c;speak(c.dataset.id);return;}
+  if(mSel.dataset.id===c.dataset.id&&mSel.dataset.type!==c.dataset.type){
+    c.classList.add('matched');mSel.classList.remove('sel');mSel.classList.add('matched');
+    mScoreVal++;document.getElementById('mScore').textContent=mScoreVal;
+    ptsPopup('+10 ⭐',c.getBoundingClientRect().left,c.getBoundingClientRect().top);
+    if(mScoreVal===8){document.getElementById('mMsg').textContent='🎉 Perfect!';showWinOverlay('🎉 All Matched!','Amazing memory! 🐾');}
+  }else{
+    c.classList.add('wrong-fl');mSel.classList.add('wrong-fl');mSel.classList.remove('sel');
+    setTimeout(()=>{c.classList.remove('wrong-fl');mSel&&mSel.classList.remove('wrong-fl');},600);
+  }
+  mSel=null;
+}
+initMatch();
+
+// ===================== GAME 2: TUG OF WAR (5 LEVELS) =====================
+const TUG_LEVELS=[
+  {name:'⭐ Level 1 — Forest Cub',cls:'lv1',time:12,pull:12,botChance:.25,qs:QB.easy,rounds:5,char:'🧒'},
+  {name:'⭐⭐ Level 2 — Wild Explorer',cls:'lv2',time:9,pull:14,botChance:.35,qs:[...QB.easy,...QB.medium],rounds:5,char:'👦'},
+  {name:'⭐⭐⭐ Level 3 — Forest Ranger',cls:'lv3',time:7,pull:16,botChance:.45,qs:QB.medium,rounds:7,char:'🧑'},
+  {name:'⭐⭐⭐⭐ Level 4 — Animal Expert',cls:'lv4',time:5,pull:18,botChance:.55,qs:[...QB.medium,...QB.hard],rounds:7,char:'🦸'},
+  {name:'🔥 LEVEL 5 — LEGEND!',cls:'lv5',time:4,pull:20,botChance:.6,qs:QB.expert,rounds:10,char:'🧙'},
+];
+let tugLevel=0,tugPos=50,tugActive=false,tugRound=0,tugTimerInt=null,tugTimeLeft=100;
+let tugWinsVal=0,tugLossVal=0;
+
+function startTug(){
+  tugPos=50;tugActive=true;tugRound=1;
+  updateTugUI();
+  document.getElementById('tugStartBtn').textContent='🔄 Restart Level 1';
+  nextTugQ();
+}
+
+function updateTugUI(){
+  const lv=TUG_LEVELS[tugLevel];
+  document.getElementById('lvBadge').textContent=lv.name;
+  document.getElementById('lvBadge').className='level-badge '+lv.cls;
+  document.getElementById('tugRound').textContent=tugRound;
+  document.getElementById('tugFlag').style.left=`calc(${tugPos}% - 12px)`;
+  document.getElementById('tugBar').style.width=tugPos+'%';
+  document.getElementById('tugPlayer').textContent=lv.char;
+}
+
+function nextTugQ(){
+  if(!tugActive)return;
+  clearInterval(tugTimerInt);
+  tugTimeLeft=100;
+  document.getElementById('tugTimerFill').style.width='100%';
+  document.getElementById('tugFb').style.display='none';
+  const lv=TUG_LEVELS[tugLevel];
+  const q=lv.qs[~~(Math.random()*lv.qs.length)];
+  document.getElementById('tugQ').textContent=q.q;
+  const opts=document.getElementById('tugOpts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='tug-opt';b.textContent=o;
+    b.onclick=()=>answerTugQ(i===q.ans);opts.appendChild(b);
+  });
+  const step=100/(lv.time*10);
+  tugTimerInt=setInterval(()=>{
+    tugTimeLeft-=step;
+    document.getElementById('tugTimerFill').style.width=Math.max(0,tugTimeLeft)+'%';
+    if(tugTimeLeft<=0){clearInterval(tugTimerInt);botPulls();}
+  },100);
+  // Occasional bot pull on harder levels
+  if(Math.random()<lv.botChance/3&&tugLevel>=2)setTimeout(()=>{if(tugActive)botPullSmall();},1000);
+}
+
+function answerTugQ(correct){
+  clearInterval(tugTimerInt);
+  document.getElementById('tugOpts').innerHTML='';
+  const fb=document.getElementById('tugFb');fb.style.display='block';
+  const lv=TUG_LEVELS[tugLevel];
+  if(correct){
+    tugPos=Math.min(88,tugPos+lv.pull);
+    fb.className='feedback ok';fb.textContent='✅ Correct! You pull! 💪';
+    ptsPopup('+Pull! 💪',window.innerWidth/2,window.innerHeight/2,'#2ecc71');
+    updateTugUI();
+    if(tugPos>=85){winTug();}
+    else if(tugRound>=lv.rounds){endTugRound();}
+    else{tugRound++;updateTugUI();setTimeout(()=>{if(tugActive)nextTugQ();},1600);}
+  }else{botPulls(true);}
+}
+
+function botPulls(manual=false){
+  const lv=TUG_LEVELS[tugLevel];
+  tugPos=Math.max(12,tugPos-lv.pull);
+  const fb=document.getElementById('tugFb');fb.style.display='block';
+  fb.className='feedback bad';
+  fb.textContent=manual?'❌ Wrong! 🤖 pulls!':'⏰ Too slow! 🤖 pulls!';
+  document.getElementById('tugOpts').innerHTML='';
+  updateTugUI();
+  if(tugPos<=15){loseTug();}
+  else{tugRound++;updateTugUI();setTimeout(()=>{if(tugActive)nextTugQ();},1800);}
+}
+
+function botPullSmall(){
+  tugPos=Math.max(12,tugPos-8);updateTugUI();
+}
+
+function winTug(){
+  tugActive=false;tugWinsVal++;
+  document.getElementById('tugWins').textContent=tugWinsVal;
+  const fb=document.getElementById('tugFb');fb.style.display='block';
+  fb.className='feedback ok';fb.textContent=`🏆 YOU WIN Level ${tugLevel+1}!`;
+  confetti(50);
+  if(tugLevel<4){
+    tugLevel++;
+    const lv=TUG_LEVELS[tugLevel];
+    setTimeout(()=>{
+      document.getElementById('tugStartBtn').textContent=`▶️ Start ${lv.name}!`;
+      document.getElementById('tugStartBtn').onclick=()=>advanceTug();
+      tugActive=false;
+    },1500);
+  }else{
+    showWinOverlay('🏆 LEGEND CHAMPION!','You beat all 5 levels! You\'re a Forest Master! 🌲');
+    tugLevel=0;
+    setTimeout(()=>{document.getElementById('tugStartBtn').textContent='▶️ Start Level 1!';document.getElementById('tugStartBtn').onclick=startTug;},2000);
+  }
+}
+
+function advanceTug(){tugPos=50;tugRound=1;tugActive=true;updateTugUI();nextTugQ();}
+
+function loseTug(){
+  tugActive=false;tugLossVal++;
+  document.getElementById('tugLoss').textContent=tugLossVal;
+  const fb=document.getElementById('tugFb');fb.style.display='block';
+  fb.className='feedback bad';fb.textContent=`😔 Robot wins Level ${tugLevel+1}! Try again!`;
+  document.getElementById('tugStartBtn').textContent='🔄 Try Again!';
+  document.getElementById('tugStartBtn').onclick=()=>{tugPos=50;tugRound=1;tugActive=true;updateTugUI();nextTugQ();};
+}
+
+function endTugRound(){
+  tugActive=false;
+  const fb=document.getElementById('tugFb');fb.style.display='block';fb.className='feedback ok';
+  fb.textContent=`⚔️ Round ended! You survived Level ${tugLevel+1}! Keep pushing!`;
+  document.getElementById('tugStartBtn').textContent='▶️ Continue!';
+  document.getElementById('tugStartBtn').onclick=advanceTug;
+}
+
+// ===================== GAME 3: TEAM BATTLE (TEACHER CONTROLLED) =====================
+let bScoreA=0,bScoreB=0,bStreakA=0,bStreakB=0,bIdx=0,bShuffled=[],bActive=false,bTimerInt=null,bTimeLeft=100;
+const BATTLE_Q=[...QB.medium,...QB.hard,...QB.expert].sort(()=>Math.random()-.5);
+
+function startBattle(){
+  if(!bActive){bShuffled=[...BATTLE_Q].sort(()=>Math.random()-.5);bIdx=0;}
+  bActive=true;
+  document.getElementById('bStartBtn').textContent='⏸️ Pause';
+  document.getElementById('bStartBtn').onclick=pauseBattle;
+  showNextBattleQ();
+}
+function pauseBattle(){bActive=false;clearInterval(bTimerInt);document.getElementById('bStartBtn').textContent='▶️ Resume';document.getElementById('bStartBtn').onclick=startBattle;}
+function resetBattle(){
+  bActive=false;bScoreA=0;bScoreB=0;bStreakA=0;bStreakB=0;bIdx=0;clearInterval(bTimerInt);
+  ['bScoreA','bScoreB'].forEach(id=>document.getElementById(id).textContent='0');
+  ['bStreakA','bStreakB'].forEach(id=>document.getElementById(id).textContent='🔥 Streak: 0');
+  document.getElementById('bQText').textContent='Press ⚔️ Start Battle to begin!';
+  document.getElementById('bOpts').innerHTML='';document.getElementById('bStatus').textContent='';
+  document.getElementById('bAwardBtns').style.display='none';document.getElementById('bRevealBtn').style.display='none';
+  document.getElementById('bSkipBtn').style.display='none';document.getElementById('bQNum').textContent='Question 0 / 20';
+  document.getElementById('bTimerFill').style.width='100%';
+  document.getElementById('bStartBtn').textContent='⚔️ Start Battle!';document.getElementById('bStartBtn').onclick=startBattle;
+}
+
+function showNextBattleQ(){
+  clearInterval(bTimerInt);
+  if(bIdx>=bShuffled.length){
+    const winner=bScoreA>bScoreB?'🦊 Team Fox':bScoreB>bScoreA?'🐺 Team Wolf':'🤝 It\'s a Tie!';
+    document.getElementById('bQText').textContent=`🏆 GAME OVER! Winner: ${winner}`;
+    document.getElementById('bStatus').textContent=`Final: ${bScoreA} – ${bScoreB}`;
+    document.getElementById('bAwardBtns').style.display='none';document.getElementById('bRevealBtn').style.display='none';
+    document.getElementById('bSkipBtn').style.display='none';
+    if(bScoreA!==bScoreB)confetti(60);
+    bActive=false;return;
+  }
+  const q=bShuffled[bIdx];
+  document.getElementById('bQNum').textContent=`Question ${bIdx+1} / ${Math.min(bShuffled.length,20)}`;
+  document.getElementById('bQText').textContent=q.q;
+  document.getElementById('bStatus').textContent='👀 Read the question aloud to students!';
+  document.getElementById('bAwardBtns').style.display='none';
+  document.getElementById('bRevealBtn').style.display='inline-block';
+  document.getElementById('bSkipBtn').style.display='inline-block';
+
+  const opts=document.getElementById('bOpts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('div');b.className='battle-opt';b.dataset.idx=i;
+    b.textContent=String.fromCharCode(65+i)+') '+o;
+    b.style.cursor='default';
+    opts.appendChild(b);
+  });
+  // Timer for pacing (visual only)
+  bTimeLeft=100;document.getElementById('bTimerFill').style.width='100%';
+  bTimerInt=setInterval(()=>{bTimeLeft=Math.max(0,bTimeLeft-1);document.getElementById('bTimerFill').style.width=bTimeLeft+'%';if(bTimeLeft===0)clearInterval(bTimerInt);},300);
+}
+
+function showBattleAnswer(){
+  clearInterval(bTimerInt);
+  document.getElementById('bRevealBtn').style.display='none';
+  const q=bShuffled[bIdx];
+  const btns=document.querySelectorAll('#bOpts .battle-opt');
+  btns.forEach((b,i)=>{if(i===q.ans)b.classList.add('revealed-correct');else b.classList.add('revealed-wrong');});
+  document.getElementById('bStatus').textContent='✅ Correct answer revealed! Award the point →';
+  document.getElementById('bAwardBtns').style.display='grid';
+}
+
+function awardTeam(team){
+  const pts=10;
+  if(team==='A'){
+    bScoreA+=pts;bStreakA++;bStreakB=0;
+    document.getElementById('bScoreA').textContent=bScoreA;
+    document.getElementById('bStreakA').textContent='🔥 Streak: '+bStreakA;
+    document.getElementById('bStreakB').textContent='🔥 Streak: 0';
+    spawnFirework(document.querySelector('.team-a'));
+    ptsPopup('+10 🦊',100,200,'#38ef7d');
+    if(bStreakA>=3)document.getElementById('bStatus').textContent='🔥🔥🔥 Team Fox is ON FIRE!';
+  }else{
+    bScoreB+=pts;bStreakB++;bStreakA=0;
+    document.getElementById('bScoreB').textContent=bScoreB;
+    document.getElementById('bStreakB').textContent='🔥 Streak: '+bStreakB;
+    document.getElementById('bStreakA').textContent='🔥 Streak: 0';
+    spawnFirework(document.querySelector('.team-b'));
+    ptsPopup('+10 🐺',window.innerWidth-150,200,'#ff6a00');
+    if(bStreakB>=3)document.getElementById('bStatus').textContent='🔥🔥🔥 Team Wolf is ON FIRE!';
+  }
+  document.getElementById('bAwardBtns').style.display='none';document.getElementById('bSkipBtn').style.display='none';
+  bIdx++;
+  setTimeout(showNextBattleQ,1200);
+}
+
+function skipBattle(){
+  clearInterval(bTimerInt);bIdx++;
+  document.getElementById('bAwardBtns').style.display='none';document.getElementById('bRevealBtn').style.display='none';
+  document.getElementById('bSkipBtn').style.display='none';
+  showNextBattleQ();
+}
+
+function spawnFirework(el){
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  ['🎉','✨','⭐','🌟'].forEach((e,i)=>{
+    const fw=document.createElement('div');fw.className='firework';fw.textContent=e;
+    fw.style.cssText=`left:${r.left+Math.random()*r.width}px;top:${r.top}px;animation-delay:${i*.1}s;`;
+    document.body.appendChild(fw);setTimeout(()=>fw.remove(),1200);
+  });
+}
+
+// ===================== GAME 4: HOT BOMB =====================
+const BOMB_Q=[
+  {q:'💬 Say the comparative of "small"! → Type it!',ans:'smaller',hint:'small + er'},
+  {q:'💬 Comparative of "big" → Type it!',ans:'bigger',hint:'big + g + er'},
+  {q:'💬 Comparative of "fast" → Type it!',ans:'faster',hint:'fast + er'},
+  {q:'💬 Comparative of "slow" → Type it!',ans:'slower',hint:'slow + er'},
+  {q:'💬 Comparative of "ugly" → Type it!',ans:'uglier',hint:'ugly → uglier'},
+  {q:'💬 Comparative of "cute" → Type it!',ans:'cuter',hint:'cute + r'},
+  {q:'💬 Type the animal: 🦉 → English word?',ans:'owl',hint:'rhymes with towel'},
+  {q:'💬 Type the animal: 🐺 → English word?',ans:'wolf',hint:'lives in packs'},
+  {q:'💬 Type the animal: 🦌 → English word?',ans:'deer',hint:'has antlers'},
+  {q:'💬 Type the animal: 🐰 → English word?',ans:'rabbit',hint:'loves carrots'},
+  {q:'💬 Type the animal: 🦊 → English word?',ans:'fox',hint:'very clever'},
+  {q:'💬 Type the animal: 🐌 → English word?',ans:'snail',hint:'very slow!'},
+  {q:'💬 Type the animal: 🪲 → English word?',ans:'beetle',hint:'an insect'},
+  {q:'💬 Type the animal: 🦝 → English word?',ans:'raccoon',hint:'has a mask face'},
+  {q:'💬 "Yes, they ___." (Did they see a wolf? YES)',ans:'did',hint:'short answer'},
+  {q:'💬 "No, they ___." (Did they see a fox? NO)',ans:"didn't",hint:'negative short answer'},
+];
+
+let bombCurrentTeam='A',bombBQIdx=0,bombActive=false,bombTimerInt=null,bombFuseLevel=100;
+let bombScoreAv=0,bombScoreBv=0;
+let bombShuffled=[...BOMB_Q].sort(()=>Math.random()-.5);
+
+function startBomb(){
+  bombActive=true;bombBQIdx=0;bombShuffled=[...BOMB_Q].sort(()=>Math.random()-.5);bombScoreAv=0;bombScoreBv=0;
+  document.getElementById('bombScoreA').textContent='0';document.getElementById('bombScoreB').textContent='0';
+  document.getElementById('bombStartBtn').textContent='🔄 Restart';
+  document.getElementById('bombCheckBtn').style.display='inline-block';
+  document.getElementById('bombInput').style.display='block';
+  nextBombQ();
+}
+
+function resetBomb(){
+  bombActive=false;clearInterval(bombTimerInt);
+  document.getElementById('bombScoreA').textContent='0';document.getElementById('bombScoreB').textContent='0';
+  document.getElementById('bombQ').textContent='Answer the question before the bomb explodes! 💥';
+  document.getElementById('bombEmoji').textContent='💣';document.getElementById('bombEmoji').className='bomb-emoji';
+  document.getElementById('bombFuse').style.width='100%';
+  document.getElementById('bombFeedback').textContent='';document.getElementById('bombInput').value='';
+  document.getElementById('bombCheckBtn').style.display='none';
+  document.getElementById('bombStartBtn').textContent='💣 Light the Fuse!';
+  updateBombTurnLabel('A');
+}
+
+function updateBombTurnLabel(team){
+  bombCurrentTeam=team;
+  const el=document.getElementById('bombTurnLabel');
+  el.textContent=team==='A'?'⚡ Team A\'s turn!':'🌟 Team B\'s turn!';
+  el.className='bomb-turn-label '+(team==='A'?'turn-a':'turn-b');
+}
+
+function nextBombQ(){
+  if(bombBQIdx>=bombShuffled.length)bombShuffled=[...BOMB_Q].sort(()=>Math.random()-.5),bombBQIdx=0;
+  const q=bombShuffled[bombBQIdx++];
+  window.currentBombAns=q.ans;
+  document.getElementById('bombQ').textContent=q.q;
+  document.getElementById('bombInput').value='';
+  document.getElementById('bombInput').focus();
+  document.getElementById('bombFeedback').textContent='';
+  document.getElementById('bombEmoji').textContent='💣';document.getElementById('bombEmoji').className='bomb-emoji';
+
+  // Timer
+  clearInterval(bombTimerInt);bombFuseLevel=100;
+  document.getElementById('bombFuse').style.width='100%';
+  const speed=bombCurrentTeam==='A'?8:7;
+  bombTimerInt=setInterval(()=>{
+    bombFuseLevel-=speed;document.getElementById('bombFuse').style.width=Math.max(0,bombFuseLevel)+'%';
+    if(bombFuseLevel<=30)document.getElementById('bombEmoji').className='bomb-emoji danger';
+    if(bombFuseLevel<=0){clearInterval(bombTimerInt);bombExplode();}
+  },200);
+}
+
+function checkBomb(){
+  const val=document.getElementById('bombInput').value.trim().toLowerCase();
+  const correct=window.currentBombAns.toLowerCase();
+  const fb=document.getElementById('bombFeedback');
+  if(val===correct||val.replace(/[',]/g,'')===correct.replace(/[',]/g,'')){
+    clearInterval(bombTimerInt);
+    if(bombCurrentTeam==='A'){bombScoreAv++;document.getElementById('bombScoreA').textContent=bombScoreAv;ptsPopup('+1 💣',100,300,'#FFD700');}
+    else{bombScoreBv++;document.getElementById('bombScoreB').textContent=bombScoreBv;ptsPopup('+1 💣',window.innerWidth-150,300,'#FFD700');}
+    fb.textContent='✅ Defused! Great job! 💣✨';fb.style.color='#2ecc71';
+    document.getElementById('bombEmoji').textContent='✨';
+    updateBombTurnLabel(bombCurrentTeam==='A'?'B':'A');
+    setTimeout(nextBombQ,1500);
+  }else{
+    fb.textContent='❌ Wrong! Keep trying! ⏰';fb.style.color='#ff6a00';
+    document.getElementById('bombInput').value='';document.getElementById('bombInput').focus();
+  }
+}
+
+function bombExplode(){
+  clearInterval(bombTimerInt);
+  document.getElementById('bombEmoji').textContent='💥';document.getElementById('bombEmoji').className='bomb-emoji';
+  const fb=document.getElementById('bombFeedback');
+  fb.textContent=`💥 BOOM! ${bombCurrentTeam==='A'?'Team A':'Team B'} exploded! Answer was: "${window.currentBombAns}"`;
+  fb.style.color='#e74c3c';
+  const explosion=document.createElement('div');explosion.className='explosion';
+  explosion.innerHTML=`<div class="explosion-inner"><div class="explosion-emoji">💥</div><div style="font-family:'Fredoka One',cursive;font-size:2.5rem;color:#ff6a00;margin-top:20px">BOOM!!</div><div style="color:#fff;font-weight:800;margin-top:10px">Answer: "${window.currentBombAns}"</div><button class="btn btn-g" style="margin-top:20px" onclick="this.closest('.explosion').remove()">Continue! 💣</button></div>`;
+  document.body.appendChild(explosion);
+  updateBombTurnLabel(bombCurrentTeam==='A'?'B':'A');
+  setTimeout(()=>{explosion.remove();if(bombActive)nextBombQ();},3000);
+}
+
+// ===================== GAME 5: SPIN WHEEL =====================
+const WHEEL_SEGMENTS=[
+  {label:'Comparatives! 📏',color:'#2ecc71',qs:QB.medium.filter(q=>q.q.includes('___'))},
+  {label:'Did...? ❓',color:'#e74c3c',qs:QB.easy.filter(q=>q.q.includes('Did'))},
+  {label:'Animals! 🐾',color:'#3498db',qs:QB.easy.filter(q=>q.q.includes('animal')||q.q.includes('🦉')||q.q.includes('🐺'))},
+  {label:'Rules! 📌',color:'#f39c12',qs:QB.hard.filter(q=>q.q.includes('Rule')||q.q.includes('WRONG')||q.q.includes('comparative'))},
+  {label:'Hard Mode! 💥',color:'#9b59b6',qs:QB.hard},
+  {label:'BONUS! ⭐',color:'#FFD700',qs:QB.expert},
+  {label:'Comparatives! 📏',color:'#1abc9c',qs:QB.easy.filter(q=>q.q.includes('___'))},
+  {label:'Did...? ❓',color:'#e67e22',qs:QB.medium.filter(q=>q.q.includes('Did'))},
+];
+let wheelSpinning=false,wheelAngle=0,wScoreA=0,wScoreB=0,wCurrentQ=null;
+
+function drawWheel(){
+  const canvas=document.getElementById('wheelCanvas');const ctx=canvas.getContext('2d');
+  const cx=canvas.width/2,cy=canvas.height/2,r=cx-5;
+  const sliceAngle=2*Math.PI/WHEEL_SEGMENTS.length;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  WHEEL_SEGMENTS.forEach((seg,i)=>{
+    const start=wheelAngle+i*sliceAngle,end=start+sliceAngle;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=seg.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(start+sliceAngle/2);
+    ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 11px Nunito';
+    ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=3;
+    const words=seg.label.split(' ');
+    words.forEach((w,wi)=>{ctx.fillText(w,r-12,wi*14-((words.length-1)*7));});
+    ctx.restore();
+  });
+  // Center
+  ctx.beginPath();ctx.arc(cx,cy,28,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#ddd';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#1a5c30';ctx.font='bold 14px Fredoka One';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🌲',cx,cy);
+}
+
+function spinWheel(){
+  if(wheelSpinning)return;
+  wheelSpinning=true;document.getElementById('spinBtn').disabled=true;
+  document.getElementById('wheelQBox').style.display='none';document.getElementById('wheelResult').textContent='';
+  const spins=5+Math.random()*5;const extra=Math.random()*Math.PI*2;
+  const totalAngle=spins*2*Math.PI+extra;
+  const duration=3000;const start=performance.now();const startAngle=wheelAngle;
+  function animate(now){
+    const elapsed=now-start;const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,4);
+    wheelAngle=startAngle+totalAngle*ease;
+    drawWheel();
+    if(progress<1){requestAnimationFrame(animate);}
+    else{
+      wheelSpinning=false;document.getElementById('spinBtn').disabled=false;
+      // Determine segment
+      const normalized=((-wheelAngle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+      const sliceAngle=2*Math.PI/WHEEL_SEGMENTS.length;
+      const idx=~~(normalized/sliceAngle)%WHEEL_SEGMENTS.length;
+      const seg=WHEEL_SEGMENTS[(WHEEL_SEGMENTS.length-1-idx)%WHEEL_SEGMENTS.length];
+      document.getElementById('wheelResult').textContent='🎯 Category: '+seg.label;
+      speak(seg.label.replace(/[^\w\s]/gi,''));
+      showWheelQuestion(seg);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function showWheelQuestion(seg){
+  const qs=seg.qs&&seg.qs.length>0?seg.qs:allQ;
+  wCurrentQ=qs[~~(Math.random()*qs.length)];
+  document.getElementById('wheelQBox').style.display='block';
+  document.getElementById('wheelQText').textContent=wCurrentQ.q;
+  document.getElementById('wheelFb').textContent='';
+  document.getElementById('wheelAwardDiv').style.display='none';
+  const opts=document.getElementById('wheelOpts');opts.innerHTML='';
+  wCurrentQ.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='wheel-opt';b.textContent=String.fromCharCode(65+i)+') '+o;
+    b.onclick=()=>revealWheelAnswer(i===wCurrentQ.ans,b);opts.appendChild(b);
+  });
+}
+
+function revealWheelAnswer(isCorrect,btn){
+  const btns=document.querySelectorAll('#wheelOpts .wheel-opt');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===wCurrentQ.ans)b.classList.add('w-correct');else b.classList.add('w-wrong');});
+  document.getElementById('wheelFb').textContent=isCorrect?'✅ Correct! Award the point!':'❌ Wrong! Check the green answer!';
+  document.getElementById('wheelAwardDiv').style.display='grid';
+}
+
+function wheelAward(team){
+  if(team==='A'){wScoreA+=15;document.getElementById('wheelScoreA').textContent=wScoreA;ptsPopup('+15 🌿',80,300,'#38ef7d');}
+  else{wScoreB+=15;document.getElementById('wheelScoreB').textContent=wScoreB;ptsPopup('+15 🔥',window.innerWidth-130,300,'#ff6a00');}
+  document.getElementById('wheelAwardDiv').style.display='none';
+  document.getElementById('wheelFb').textContent='Next: Spin the wheel! 🎡';
+}
+
+drawWheel();
+
+// ===================== GAME 6: KNOCKOUT =====================
+let koPlayers=[],koCurrentIdx=0,koActive=false,koTimerInt=null,koTimeLeft=100;
+const KO_Q=[...QB.hard,...QB.expert].sort(()=>Math.random()-.5);
+let koQIdx=0;
+
+function addKoPlayer(){
+  const inp=document.getElementById('koNameInput');
+  const name=inp.value.trim();
+  if(!name||koPlayers.find(p=>p.name===name))return;
+  koPlayers.push({name,lives:3,out:false,emoji:['🧒','👦','👧','🧑','🎓','🌟','🦊','🐺'][koPlayers.length%8]});
+  inp.value='';renderKOBracket();
+  document.getElementById('koStartBtn').disabled=koPlayers.length<2;
+}
+
+function renderKOBracket(){
+  const el=document.getElementById('koBracket');el.innerHTML='';
+  koPlayers.forEach(p=>{
+    const row=document.createElement('div');row.className='ko-player-row';
+    const hearts=Array.from({length:3},(_,i)=>`<span class="ko-life ${i>=p.lives?'lost':''}">❤️</span>`).join('');
+    row.innerHTML=`<div class="ko-player-avatar">${p.emoji}</div><div class="ko-player-name">${p.name}</div><div class="ko-lives">${hearts}</div><div class="ko-player-status ${p.out?'ko-status-out':'ko-status-alive'}">${p.out?'💀 OUT':'✅ IN'}</div>`;
+    el.appendChild(row);
+  });
+}
+
+function resetKO(){koPlayers=[];koActive=false;clearInterval(koTimerInt);renderKOBracket();document.getElementById('koCurrentTurn').textContent='';document.getElementById('koQBox').style.display='none';document.getElementById('koWinner').style.display='none';document.getElementById('koStartBtn').disabled=true;}
+
+function startKO(){
+  koActive=true;koQIdx=0;koCurrentIdx=0;
+  const shuffledKOQ=[...KO_Q].sort(()=>Math.random()-.5);window.koQSet=shuffledKOQ;
+  nextKOTurn();
+}
+
+function nextKOTurn(){
+  const alive=koPlayers.filter(p=>!p.out);
+  if(alive.length<=1){endKO(alive[0]);return;}
+  while(koPlayers[koCurrentIdx%koPlayers.length].out)koCurrentIdx++;
+  const p=koPlayers[koCurrentIdx%koPlayers.length];koCurrentIdx++;
+  document.getElementById('koCurrentTurn').textContent=`${p.emoji} ${p.name}'s turn!`;
+  document.getElementById('koQBox').style.display='block';document.getElementById('koWinner').style.display='none';
+  document.getElementById('koFb').textContent='';
+  const q=window.koQSet[koQIdx%window.koQSet.length];koQIdx++;
+  document.getElementById('koQText').textContent=q.q;
+  const opts=document.getElementById('koOpts');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='ko-opt';b.textContent=String.fromCharCode(65+i)+') '+o;
+    b.onclick=()=>answerKO(i===q.ans,p,b,opts,q.ans);opts.appendChild(b);
+  });
+  koTimeLeft=100;document.getElementById('koTimerFill').style.width='100%';
+  clearInterval(koTimerInt);
+  koTimerInt=setInterval(()=>{
+    koTimeLeft-=2.5;document.getElementById('koTimerFill').style.width=Math.max(0,koTimeLeft)+'%';
+    if(koTimeLeft<=0){clearInterval(koTimerInt);timeoutKO(p,opts,q.ans);}
+  },200);
+}
+
+function answerKO(correct,player,btn,opts,ansIdx){
+  clearInterval(koTimerInt);
+  const btns=opts.querySelectorAll('.ko-opt');
+  btns.forEach((b,i)=>{b.disabled=true;if(i===ansIdx)b.classList.add('k-correct');else b.classList.add('k-wrong');});
+  const fb=document.getElementById('koFb');
+  if(correct){fb.textContent=`✅ ${player.name} is safe! 💪`;setTimeout(nextKOTurn,1600);}
+  else{loseKOLife(player,fb);}
+}
+function timeoutKO(player,opts,ansIdx){
+  const btns=opts.querySelectorAll('.ko-opt');btns.forEach((b,i)=>{b.disabled=true;if(i===ansIdx)b.classList.add('k-correct');});
+  const fb=document.getElementById('koFb');fb.textContent=`⏰ Time's up! ${player.name} loses a life!`;
+  loseKOLife(player,fb,false);
+}
+function loseKOLife(player,fb,showMsg=true){
+  player.lives--;renderKOBracket();
+  if(player.lives<=0){player.out=true;renderKOBracket();if(showMsg)fb.textContent=`💀 ${player.name} is OUT!`;}
+  else{if(showMsg)fb.textContent=`❌ Wrong! ${player.name} has ${player.lives} ❤️ left!`;}
+  const alive=koPlayers.filter(p=>!p.out);
+  if(alive.length<=1){setTimeout(()=>endKO(alive[0]),1600);}
+  else{setTimeout(nextKOTurn,1800);}
+}
+function endKO(winner){
+  koActive=false;clearInterval(koTimerInt);
+  document.getElementById('koQBox').style.display='none';document.getElementById('koCurrentTurn').textContent='';
+  const w=document.getElementById('koWinner');w.style.display='block';
+  w.innerHTML=`<span class="ko-crown">👑</span><div style="font-family:'Fredoka One',cursive;font-size:2.5rem;color:#FFD700">${winner?winner.emoji+' '+winner.name+' WINS!':'Game Over!'}</div><div style="color:#fff;font-weight:700;margin-top:8px">Forest Champion! 🌲🏆</div>`;
+  if(winner)showWinOverlay(`👑 ${winner.emoji} ${winner.name} WINS!`,'The Last Survivor of the Forest! 🌲');
+}
+
+// ===================== GAME 7: FILL BLANKS =====================
+const FILL_ITEMS=[
+  {pre:'The rabbit 🐰 is',ans:'smaller',suf:'than the wolf 🐺. (small)',hint:'small'},
+  {pre:'The wolf 🐺 is',ans:'bigger',suf:'than the rabbit 🐰. (big)',hint:'big'},
+  {pre:'The snail 🐌 is',ans:'slower',suf:'than the deer 🦌. (slow)',hint:'slow'},
+  {pre:'The fox 🦊 is',ans:'faster',suf:'than the snail 🐌. (fast)',hint:'fast'},
+  {pre:'The beetle 🪲 is',ans:'uglier',suf:'than the raccoon 🦝. (ugly)',hint:'ugly'},
+  {pre:'The raccoon 🦝 is',ans:'cuter',suf:'than the beetle 🪲. (cute)',hint:'cute'},
+  {pre:'The owl 🦉 is',ans:'bigger',suf:'than the snail 🐌. (big)',hint:'big'},
+  {pre:'The deer 🦌 is',ans:'faster',suf:'than the snail 🐌. (fast)',hint:'fast'},
+  {pre:'The rabbit 🐰 is',ans:'cuter',suf:'than the wolf 🐺. (cute)',hint:'cute'},
+  {pre:'The wolf 🐺 is',ans:'uglier',suf:'than the rabbit 🐰. (ugly)',hint:'ugly'},
+];
+let fillScoreVal=0;
+function initFill(){
+  fillScoreVal=0;document.getElementById('fillScore').textContent='0';document.getElementById('fillFb').style.display='none';
+  const items=[...FILL_ITEMS].sort(()=>Math.random()-.5).slice(0,6);
+  const cont=document.getElementById('fillContainer');cont.innerHTML='';
+  items.forEach((it,i)=>{
+    const d=document.createElement('div');d.className='fill-item';
+    d.innerHTML=`<span style="font-weight:900;color:#1a5c30">${i+1}.</span><span>${it.pre}</span><input class="fill-blank" data-ans="${it.ans}" placeholder="${it.hint}..." type="text"><span>${it.suf}</span>`;
+    cont.appendChild(d);
+  });
+}
+function checkFill(){
+  const inps=document.querySelectorAll('.fill-blank');let sc=0;
+  inps.forEach(inp=>{
+    const v=inp.value.trim().toLowerCase(),a=inp.dataset.ans.toLowerCase();
+    inp.classList.remove('fc','fw');
+    if(v===a){inp.classList.add('fc');sc++;}else{inp.classList.add('fw');inp.placeholder=a;}
+  });
+  fillScoreVal=sc;document.getElementById('fillScore').textContent=sc+'/'+inps.length;
+  const fb=document.getElementById('fillFb');fb.style.display='block';
+  if(sc===inps.length){fb.className='feedback ok';fb.textContent='🎉 Perfect! Forest Grammar Master! 🌲🏆';confetti(50);}
+  else{fb.className='feedback bad';fb.textContent=`✅ ${sc}/${inps.length} correct! Check the red ones! 🔍`;}
+}
+initFill();
+
+// ===================== GAME 8: YES/NO QUIZ =====================
+const QUIZ_Q=[
+  {scene:'🌲🐺🧒👀✅',q:'Did they see a wolf?',ctx:'(They walked in the forest and saw a wolf 🐺)',ans:true},
+  {scene:'🌲🐰👀❌',q:'Did they see a rabbit?',ctx:'(They looked everywhere but NO rabbit)',ans:false},
+  {scene:'🌲🦊🧒🎉',q:'Did they find a fox?',ctx:'(They found a fox in the forest! 🦊)',ans:true},
+  {scene:'🌲🦌❌🧒',q:'Did she see a deer?',ctx:'(She walked but did NOT see a deer)',ans:false},
+  {scene:'🌲🦉🧒😲',q:'Did he see an owl?',ctx:'(He looked up and spotted an owl! 🦉)',ans:true},
+  {scene:'🌲🐌❌',q:'Did they find a snail?',ctx:'(They searched but found NO snail)',ans:false},
+  {scene:'🌲🦝🧒✅',q:'Did she see a raccoon?',ctx:'(She saw a raccoon near the river! 🦝)',ans:true},
+  {scene:'🌲🪲❌🧒',q:'Did he see a beetle?',ctx:'(He did NOT see any beetle)',ans:false},
+  {scene:'🌲🐺🐰👀✅',q:'Did they see a wolf and a rabbit?',ctx:'(They saw both animals! 🐺🐰)',ans:true},
+  {scene:'🌲🦊🐌👀❌',q:'Did she find a fox?',ctx:'(She only found a snail, not a fox 🐌)',ans:false},
+];
+let qIdx=0,qScore=0,qActive=false,qShuffle=[];
+function startQuiz(){qShuffle=[...QUIZ_Q].sort(()=>Math.random()-.5);qIdx=0;qScore=0;qActive=true;document.getElementById('qScore').textContent='0';document.getElementById('qTotal').textContent=qShuffle.length;buildQDots();showQ();}
+function buildQDots(){const el=document.getElementById('qDots');el.innerHTML='';qShuffle.forEach((_,i)=>{const d=document.createElement('div');d.className='quiz-dot'+(i===0?' active':'');d.id='qd'+i;el.appendChild(d);});}
+function showQ(){
+  if(qIdx>=qShuffle.length){document.getElementById('qScene').textContent='🏆';document.getElementById('qText').textContent=`Done! ${qScore}/${qShuffle.length} ⭐`;document.getElementById('qCtx').textContent='';if(qScore===qShuffle.length)showWinOverlay('🌲 Perfect Quiz!','You answered every question correctly! 🏆');return;}
+  const q=qShuffle[qIdx];
+  document.getElementById('qScene').textContent=q.scene;document.getElementById('qText').textContent=q.q;document.getElementById('qCtx').textContent=q.ctx;document.getElementById('qFb').style.display='none';
+  qShuffle.forEach((_,i)=>{const d=document.getElementById('qd'+i);if(d)d.className='quiz-dot'+(i===qIdx?' active':i<qIdx?' done':'');});
+}
+function ansQ(yes){
+  if(!qActive||qIdx>=qShuffle.length)return;
+  const q=qShuffle[qIdx];const fb=document.getElementById('qFb');fb.style.display='block';
+  if(yes===q.ans){qScore++;document.getElementById('qScore').textContent=qScore;fb.className='feedback ok';fb.textContent=q.ans?'✅ Yes, they did! Correct! 🌟':"✅ No, they didn't! Correct! 🌟";ptsPopup('+10 ⭐',window.innerWidth/2,window.innerHeight/2);}
+  else{fb.className='feedback bad';fb.textContent=q.ans?'❌ Actually: Yes, they did! 🐾':"❌ Actually: No, they didn't! 🚫";}
+  qIdx++;setTimeout(showQ,1800);
+}
+
+// ===================== GAME 9: MEMORY =====================
+let memFlip=[],memMatchCount=0,memTriesVal=0,memLock=false;
+function initMemory(){
+  memFlip=[];memMatchCount=0;memTriesVal=0;memLock=false;
+  document.getElementById('memPairs').textContent='0';document.getElementById('memTries').textContent='0';document.getElementById('memFb').textContent='';
+  const pairs=ANIMALS.flatMap(a=>[{id:a.word,disp:a.emoji,type:'emoji'},{id:a.word,disp:a.word,type:'word'}]).sort(()=>Math.random()-.5);
+  const g=document.getElementById('memGrid');g.innerHTML='';
+  pairs.forEach(item=>{
+    const c=document.createElement('div');c.className='mem-card';c.dataset.id=item.id;c.dataset.type=item.type;
+    c.innerHTML=`<div class="mem-inner"><div class="mem-front">🌲</div><div class="mem-back">${item.type==='emoji'?`<span class="be">${item.disp}</span>`:`<span style="font-family:'Fredoka One',cursive;color:#1a5c30;font-size:1.1rem">${item.disp}</span>`}</div></div>`;
+    c.addEventListener('click',memClick);g.appendChild(c);
+  });
+}
+function memClick(e){
+  const c=e.currentTarget;if(memLock||c.classList.contains('flipped')||c.classList.contains('matched'))return;
+  c.classList.add('flipped');speak(c.dataset.id);memFlip.push(c);
+  if(memFlip.length===2){
+    memLock=true;memTriesVal++;document.getElementById('memTries').textContent=memTriesVal;
+    const[a,b]=memFlip;
+    if(a.dataset.id===b.dataset.id&&a.dataset.type!==b.dataset.type){
+      a.classList.add('matched');b.classList.add('matched');memMatchCount++;document.getElementById('memPairs').textContent=memMatchCount;
+      ptsPopup('+15 ⭐',b.getBoundingClientRect().left,b.getBoundingClientRect().top);
+      memFlip=[];memLock=false;
+      if(memMatchCount===8){document.getElementById('memFb').textContent=`🎉 All pairs in ${memTriesVal} tries! 🏆`;showWinOverlay('🧠 Memory Champion!',`Found all pairs in just ${memTriesVal} tries! 🌲`);}
+    }else{setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');memFlip=[];memLock=false;},1000);}
+  }
+}
+initMemory();
+</script>
+</body>
+</html>
